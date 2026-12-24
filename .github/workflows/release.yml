@@ -1,0 +1,155 @@
+name: Release opengo
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Coordinated release version
+        required: true
+        default: v0.2.0
+        type: string
+      previous_version:
+        description: Published predecessor for upgrade verification, if one exists
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: opengo-release
+  cancel-in-progress: false
+
+env:
+  GOWORK: "off"
+  GOTOOLCHAIN: local
+  VERSION: ${{ inputs.version }}
+  PREVIOUS_VERSION: ${{ inputs.previous_version || vars.OPENGO_COMPAT_BASELINE }}
+
+jobs:
+  preflight:
+    name: Check release candidate / Go ${{ matrix.go }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+          cache-dependency-path: |
+            scripts/ci/go.sum
+            integrations/*/go.sum
+            benchmarks/go.sum
+      - name: Verify release commit and test candidate archives
+        shell: bash
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+            echo 'Dispatch this workflow from the default branch.' >&2
+            exit 1
+          fi
+          if [[ ! "$VERSION" =~ ^v[01]\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo 'Enter a stable Go release version for this module path.' >&2
+            exit 1
+          fi
+          awk -v header="## [$VERSION]" 'index($0,header) == 1 {found=1} END {exit !found}' CHANGELOG.md
+          if [[ -n "$PREVIOUS_VERSION" ]]; then
+            first=$(printf '%s\n' "$PREVIOUS_VERSION" "$VERSION" | sort -V | sed -n '1p')
+            if [[ "$PREVIOUS_VERSION" == "$VERSION" || "$first" != "$PREVIOUS_VERSION" ]]; then
+              echo 'The previous release must precede the new release.' >&2
+              exit 1
+            fi
+          fi
+          OPENGO_RELEASE_VERSION="$VERSION" bash scripts/check.sh --quick
+          if [[ -n "$PREVIOUS_VERSION" ]]; then
+            go -C scripts/ci run . -baseline "$PREVIOUS_VERSION"
+          fi
+
+  publish-tags:
+    name: Publish core and integration tags
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+      - name: Push missing tags atomically
+        run: bash scripts/release-tags.sh "$VERSION"
+
+  verify-published:
+    name: Verify published install and upgrade / Go ${{ matrix.go }}
+    needs: publish-tags
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+          cache-dependency-path: scripts/ci/go.sum
+      - name: Check clean installs and upgrade from the published release
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if go -C scripts/ci run . -published -version "$VERSION"; then
+              break
+            fi
+            if [[ "$attempt" == 3 ]]; then
+              exit 1
+            fi
+            sleep 30
+          done
+          go -C scripts/ci run . -baseline "$VERSION"
+          if [[ -n "$PREVIOUS_VERSION" ]]; then
+            go -C scripts/ci run . -baseline "$PREVIOUS_VERSION" -upgrade-to "$VERSION"
+          fi
+
+  release:
+    name: Publish GitHub release notes
+    needs: verify-published
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish notes for the verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if draft=$(gh release view "$VERSION" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == true ]]; then
+              gh release edit "$VERSION" --draft=false
+            fi
+          else
+            awk -v header="## [$VERSION]" '
+              index($0,header) == 1 {found=1; next}
+              found && /^## / {exit}
+              found {print}
+            ' CHANGELOG.md > "$RUNNER_TEMP/opengo-release-notes.md"
+            gh release create "$VERSION" --verify-tag --title "$VERSION" --notes-file "$RUNNER_TEMP/opengo-release-notes.md"
+          fi

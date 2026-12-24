@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      published_version:
+        description: Published core and integration version to verify, such as v0.2.0
+        required: false
+        type: string
+      baseline_version:
+        description: Published compatibility baseline, overriding OPENGO_COMPAT_BASELINE
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+  GOWORK: "off"
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Go ${{ matrix.go }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: |
+            go.mod
+            benchmarks/go.sum
+            integrations/*/go.sum
+            scripts/ci/go.sum
+      - name: Test modules and clean candidate installs
+        shell: bash
+        run: bash scripts/check.sh --quick
+      - name: Race checks
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          go test -race -count=1 -skip '^TestZeroAllocHotPaths$' ./...
+          go -C integrations/http3 test -race -count=1 ./...
+
+  published:
+    name: Published installs / Go ${{ matrix.go }}
+    if: github.event_name == 'workflow_dispatch' && inputs.published_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: scripts/ci/go.sum
+      - name: Install published versions through the Go proxy
+        env:
+          PUBLISHED_VERSION: ${{ inputs.published_version }}
+        run: go -C scripts/ci run . -published -version "$PUBLISHED_VERSION"
+
+  compatibility:
+    name: API compatibility and rollback / Go ${{ matrix.go }}
+    if: vars.OPENGO_COMPAT_BASELINE != '' || (github.event_name == 'workflow_dispatch' && inputs.baseline_version != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ["1.26.x", "1.27.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+          cache-dependency-path: |
+            scripts/ci/go.sum
+            integrations/*/go.sum
+      - name: Verify the published baseline, candidate API and rollback
+        env:
+          BASELINE_VERSION: ${{ inputs.baseline_version || vars.OPENGO_COMPAT_BASELINE }}
+        run: go -C scripts/ci run . -baseline "$BASELINE_VERSION"

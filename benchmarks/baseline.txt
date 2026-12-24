@@ -1,0 +1,16 @@
+BenchmarkStatic_Gin-32             	19694181	        62.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStatic_Opengo-32          	 3716494	       326.3 ns/op	     368 B/op	       2 allocs/op
+BenchmarkStatic_Chi-32             	 3271416	       367.5 ns/op	     368 B/op	       2 allocs/op
+BenchmarkParam5_Gin-32             	 7526020	       157.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkParam5_Opengo-32          	 2618488	       467.8 ns/op	     368 B/op	       2 allocs/op
+BenchmarkParam5_Chi-32             	 1211749	       983.4 ns/op	     705 B/op	       4 allocs/op
+BenchmarkGithubAll_Gin-32          	   37230	     32812 ns/op	       0 B/op	       0 allocs/op
+BenchmarkGithubAll_Opengo-32       	    9938	    104667 ns/op	   74844 B/op	     406 allocs/op
+BenchmarkGithubAll_Chi-32          	    5936	    196524 ns/op	  131064 B/op	     740 allocs/op
+BenchmarkJSON_Gin-32               	 2561138	       469.2 ns/op	      48 B/op	       3 allocs/op
+BenchmarkJSON_Opengo-32            	 1311924	       910.0 ns/op	     433 B/op	       6 allocs/op
+BenchmarkJSONEnvelope_Opengo-32    	  286266	      4265 ns/op	    1312 B/op	      11 allocs/op
+BenchmarkMiddleware4_Gin-32        	13327616	        87.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddleware4_Opengo-32     	 2575753	       499.9 ns/op	     368 B/op	       2 allocs/op
+Benchmark404_Gin-32                	11671300	       100.6 ns/op	       0 B/op	       0 allocs/op
+Benchmark404_Opengo-32             	  315211	      4381 ns/op	    1392 B/op	      11 allocs/op
