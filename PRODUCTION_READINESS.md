@@ -82,19 +82,13 @@ and authenticated access to the opengo repository are outside the evidence.
   and verified that the gate reported the break and restored the baseline.
   [CI workflow](.github/workflows/ci.yml) ·
   [Compatibility commands](CONTRIBUTING.md#compatibility-and-rollback)
-- The published compatibility check was retried on both Go lines through
-  the public proxy. All eleven `v0.2.0` module downloads returned 404 on
-  both. The real-release install and upgrade checks remain blocked until
-  an accessible distribution channel is available.
-- The `v0.2.0` release workflow tests candidate archives, pushes all eleven
-  tags atomically, verifies installs and upgrades through the Go proxy on
-  both supported Go lines, then publishes GitHub release notes. A disposable
-  Git repository verified the tag push, rerun, and conflict paths. The local
-  release preflight passed for all eleven candidate modules on Go 1.26.12
-  and Go 1.27.5. Publishing remains blocked because the available workspace
-  has no Git metadata and the canonical GitHub repository returned 404 with
-  the available access.
-  [Release workflow](.github/workflows/release.yml) ·
+- The [v0.2.0 release](https://github.com/ulims/opengo/releases/tag/v0.2.0)
+  published eleven coordinated tags at commit `0873940485a7`. Hosted checks
+  passed on Go 1.26 and 1.27 for clean published installs, API comparison,
+  upgrades from the published baseline to a candidate, and rollback. v0.2.0
+  is the first published coordinated release. An upgrade between two
+  published versions can be tested with the next coordinated release.
+  [Release workflow run](https://github.com/ulims/opengo/actions/runs/51533123694) ·
   [Remaining Gin differences](GIN_PARITY.md#remaining-api-and-behavior-differences)
 - A five-minute Windows HTTP loopback soak passed on Go 1.26.12 and Go
   1.27.5. Each run drove 32 paced clients through six rolling process

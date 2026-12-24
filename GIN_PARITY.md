@@ -58,7 +58,7 @@ Registered codecs use `Bind` for incoming bodies, `Encode` for explicitly select
 | Raw, indented, ASCII, unescaped and prefix-protected JSON, plus JSONP | Covered | `JSON`, `IndentedJSON`, `ASCIIJSON`, `PureJSON`, `SecureJSON` and `JSONP`. JSONP takes an explicit validated callback name. `Config.SecureJSONPrefix` controls the array prefix. [Rendering helpers](render_options.go) |
 | XML, text, redirects, byte data and PDF | Covered | Use `XML`, `String`, `Redirect`, `Blob` and `PDF`. For printf-style text, format it before calling `String`. |
 | XML serialization of a dynamic `gin.H` map | Covered | Use `opengo.H` to render a JSON object or an XML `<map>`. XML keys are validated and emitted in sorted order. [Dynamic responses](dynamic_response.go) |
-| Buffered custom rendering, `Accept` negotiation and HTML templates | Covered | `Render` accepts a per-response renderer. `Negotiate` handles media type preferences. To override the input, change the request's `Accept` header or select the format explicitly. `LoadHTMLFiles`, `LoadHTMLGlob`, `LoadHTMLFS`, `SetHTMLDelims` and `ReloadHTML` cover template setup and development reload. [Rendering](render.go) |
+| Buffered custom rendering, `Accept` negotiation and HTML templates | Covered | `Render` accepts a per-response renderer. `Negotiate` handles media type preferences, and `SetAccepted` sets a request-local override. `LoadHTMLFiles`, `LoadHTMLGlob`, `LoadHTMLFS`, `SetHTMLDelims` and `ReloadHTML` cover template setup and development reload. [Rendering](render.go) |
 | Reader streaming, per-step flush and server-sent events | Covered | Use `DataFromReader`, `Stream`, `StreamSteps` and `SSE().Send`. `StreamSteps` propagates cancellation, callback errors and flush errors. [Streaming](render_options.go) · [SSE](extras.go) |
 | Static files, directory index and listing, attachments and ranges | Covered | `Static`, `StaticFS`, `StaticFileFS`, `FileFS` and `Attachment` use `io/fs`. Enable directory listings through `StaticFSWithOptions`. Seekable files support ranges through `http.ServeContent`. Legacy `http.FileSystem` handlers can be mounted through `net/http`. [Files](files.go) |
 | Upload saving and directory permissions | Covered | `SaveUploadedFileWithMode` sets modes on newly created directories, subject to umask. Both upload helpers open the destination through `os.Root`. [Upload helpers](extras.go) |
@@ -97,9 +97,11 @@ override regression tests passed on Windows with Go 1.26.12 and Go 1.27.5,
 along with the core suite, all ten opt-in module suites, benchmark fixtures,
 tooling tests, and core `go vet`.
 
-Published Go module installs and real-release upgrades are a release readiness
-gap. See the [production readiness audit](PRODUCTION_READINESS.md) for what
-has been verified locally and what still depends on repository access.
+The [v0.2.0 release](https://github.com/ulims/opengo/releases/tag/v0.2.0)
+passed clean installs for the core and all ten opt-in modules on Go 1.26 and
+1.27. The release workflow also verified upgrades from v0.2.0 to a candidate
+and rollback to v0.2.0. An upgrade between published versions can be tested
+with the next coordinated release. [Release workflow run](https://github.com/ulims/opengo/actions/runs/51533123694)
 
 ## Verification
 

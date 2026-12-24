@@ -3,6 +3,7 @@ package opengo_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strconv"
@@ -37,21 +38,31 @@ func TestRouteTimeoutOverridesInherited(t *testing.T) {
 	app.GET("/longer", wait(50*time.Millisecond)).Timeout(time.Second)
 	app.GET("/shorter", wait(50*time.Millisecond)).Timeout(time.Millisecond)
 	app.GET("/none", wait(50*time.Millisecond)).Timeout(0)
+
+	// A client disconnect still cancels a route with its own deadline.
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	var disconnectErr error
+	app.GET("/disconnect", func(c *opengo.Context) error {
+		routeCtx := c.Context()
+		cancel()
+		select {
+		case <-routeCtx.Done():
+			disconnectErr = routeCtx.Err()
+		case <-time.After(2 * time.Second):
+		}
+		return c.NoContent(http.StatusNoContent)
+	}).Timeout(30 * time.Second)
 	for path, want := range map[string]int{"/inherited": 504, "/longer": 200, "/shorter": 504, "/none": 200} {
 		if rec := send(app, "GET", path, ""); rec.Code != want {
 			t.Errorf("%s: %d, want %d", path, rec.Code, want)
 		}
 	}
-
-	// A client disconnect still cancels a route with its own deadline.
-	ctx, cancel := context.WithCancel(context.Background())
-	req := httptest.NewRequest("GET", "/longer", nil).WithContext(ctx)
-	go func() { time.Sleep(5 * time.Millisecond); cancel() }()
+	req := httptest.NewRequest("GET", "/disconnect", nil).WithContext(ctx)
 	rec := httptest.NewRecorder()
-	start := time.Now()
 	app.ServeHTTP(rec, req)
-	if time.Since(start) > 40*time.Millisecond {
-		t.Fatal("client disconnect did not stop the route")
+	if !errors.Is(disconnectErr, context.Canceled) {
+		t.Fatalf("route context after client disconnect = %v, want context.Canceled", disconnectErr)
 	}
 }
 
