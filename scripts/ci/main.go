@@ -114,7 +114,8 @@ func checkInstalls(root, version string, published bool) error {
 }
 
 func consumerEnv(scratch string) []string {
-	return append(os.Environ(), "GOWORK=off", "GOFLAGS=", "GOTOOLCHAIN=local",
+	// Keep the isolated module cache writable so its owner can remove it after the check.
+	return append(os.Environ(), "GOWORK=off", "GOFLAGS=-modcacherw", "GOTOOLCHAIN=local",
 		"GOROOT="+runtime.GOROOT(), "PATH="+filepath.Join(runtime.GOROOT(), "bin")+string(os.PathListSeparator)+os.Getenv("PATH"),
 		"GOMODCACHE="+filepath.Join(scratch, "modcache"))
 }

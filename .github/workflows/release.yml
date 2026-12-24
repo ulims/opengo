@@ -61,7 +61,11 @@ jobs:
             echo 'Enter a stable Go release version for this module path.' >&2
             exit 1
           fi
-          awk -v header="## [$VERSION]" 'index($0,header) == 1 {found=1} END {exit !found}' CHANGELOG.md
+          changelog_header="## [${VERSION#v}]"
+          if ! awk -v header="$changelog_header" 'index($0,header) == 1 {found=1} END {exit !found}' CHANGELOG.md; then
+            echo "Missing changelog section: $changelog_header" >&2
+            exit 1
+          fi
           if [[ -n "$PREVIOUS_VERSION" ]]; then
             first=$(printf '%s\n' "$PREVIOUS_VERSION" "$VERSION" | sort -V | sed -n '1p')
             if [[ "$PREVIOUS_VERSION" == "$VERSION" || "$first" != "$PREVIOUS_VERSION" ]]; then
@@ -146,7 +150,7 @@ jobs:
               gh release edit "$VERSION" --draft=false
             fi
           else
-            awk -v header="## [$VERSION]" '
+            awk -v header="## [${VERSION#v}]" '
               index($0,header) == 1 {found=1; next}
               found && /^## / {exit}
               found {print}

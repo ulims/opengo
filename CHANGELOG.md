@@ -7,6 +7,8 @@ contain breaking changes; each one is listed under **Changed** with what to do.
 
 ## [Unreleased]
 
+## [0.2.0]
+
 ### Added
 
 - Custom panic recovery handlers and per-middleware diagnostic writers.
@@ -14,10 +16,6 @@ contain breaking changes; each one is listed under **Changed** with what to do.
   local values and carries the request's cancellation and deadlines.
 - Presence-aware form and query collection helpers and a request-local
   `SetAccepted` override for content negotiation.
-
-## [0.2.0]
-
-### Added
 
 - A release workflow verifies the core and all ten opt-in modules on Go 1.26
   and 1.27, publishes coordinated tags, and verifies published installs and
