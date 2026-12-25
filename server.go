@@ -2,12 +2,14 @@ package opengo
 
 import (
 	"context"
+	"crypto/tls"
 	"errors"
 	"log/slog"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"reflect"
 	"strings"
 	"sync"
 	"syscall"
@@ -145,6 +147,10 @@ func (a *App) Serve(ctx context.Context, ln net.Listener) error {
 		srv.Protocols = &p
 	}
 	tls := cfg.TLSCertFile != "" || cfg.TLSKeyFile != ""
+	var pending httpPendingConnections
+	if !tls && !cfg.H2C {
+		srv.ConnState = pending.update
+	}
 
 	return a.serveTransport(ctx, func() error {
 		a.logger.Info("http server listening",
@@ -160,6 +166,7 @@ func (a *App) Serve(ctx context.Context, ln net.Listener) error {
 		return srv.Serve(ln)
 	}, func(sctx context.Context) error {
 		drain.stop()
+		pending.close()
 		err := srv.Shutdown(sctx)
 		if err == nil {
 			// net/http stops tracking a connection once it is hijacked.
@@ -174,6 +181,50 @@ func (a *App) Serve(ctx context.Context, ln net.Listener) error {
 		cancelRequests()
 		return errors.Join(err, srv.Close())
 	})
+}
+
+// httpPendingConnections tracks plain HTTP/1 connections that have yet to
+// send a request. net/http allows StateNew connections several seconds
+// during shutdown, which can outlast a short application drain budget.
+type httpPendingConnections struct {
+	mu      sync.Mutex
+	pending map[net.Conn]struct{}
+	closed  bool
+}
+
+func (p *httpPendingConnections) update(conn net.Conn, state http.ConnState) {
+	// Serve also accepts caller-provided listeners. Leave TLS connections and
+	// connections without a comparable identity to net/http.
+	if _, secure := conn.(interface{ ConnectionState() tls.ConnectionState }); secure || !reflect.ValueOf(conn).Comparable() {
+		return
+	}
+	p.mu.Lock()
+	if state != http.StateNew {
+		delete(p.pending, conn)
+		p.mu.Unlock()
+		return
+	}
+	if p.closed {
+		p.mu.Unlock()
+		_ = conn.Close()
+		return
+	}
+	if p.pending == nil {
+		p.pending = make(map[net.Conn]struct{})
+	}
+	p.pending[conn] = struct{}{}
+	p.mu.Unlock()
+}
+
+func (p *httpPendingConnections) close() {
+	p.mu.Lock()
+	p.closed = true
+	pending := p.pending
+	p.pending = nil
+	p.mu.Unlock()
+	for conn := range pending {
+		_ = conn.Close()
+	}
 }
 
 type httpDrain struct {

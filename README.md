@@ -1,11 +1,13 @@
 # opengo
 
+[Developer guide, v1 contract and release checks](V1.md)
+
 [![CI](https://github.com/ulims/opengo/actions/workflows/ci.yml/badge.svg)](https://github.com/ulims/opengo/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/ulims/opengo.svg)](https://pkg.go.dev/github.com/ulims/opengo)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 opengo is a standalone Go web framework for building HTTP services. It uses
-only the Go standard library. Trychow is an application built on opengo.
+only the Go standard library.
 
 - **Standard HTTP integration.** `*App` implements `http.Handler`. Mount
   existing handlers and use standard middleware through `UseHTTP`.

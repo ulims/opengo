@@ -143,6 +143,58 @@ func TestServeShutdownOrdersRequestAndHooks(t *testing.T) {
 	}
 }
 
+type shutdownProbeListener struct {
+	net.Listener
+	reading chan struct{}
+}
+
+func (l shutdownProbeListener) Accept() (net.Conn, error) {
+	conn, err := l.Listener.Accept()
+	if err != nil {
+		return nil, err
+	}
+	return &shutdownProbeConn{Conn: conn, reading: l.reading}, nil
+}
+
+type shutdownProbeConn struct {
+	net.Conn
+	reading chan struct{}
+}
+
+func (c *shutdownProbeConn) Read(p []byte) (int, error) {
+	if c.reading != nil {
+		close(c.reading)
+		c.reading = nil
+	}
+	return c.Conn.Read(p)
+}
+
+func TestServeShutdownClosesConnectionWithoutFirstRequest(t *testing.T) {
+	app := newShutdownTestApp(time.Second)
+	var hookRan atomic.Bool
+	app.OnShutdown(func(context.Context) error { hookRan.Store(true); return nil })
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	reading := make(chan struct{})
+	done := make(chan error, 1)
+	go func() { done <- app.Serve(ctx, shutdownProbeListener{Listener: ln, reading: reading}) }()
+	conn, err := net.DialTimeout("tcp", ln.Addr().String(), time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	awaitShutdownTest(t, reading)
+	cancel()
+	if err := awaitShutdownTest(t, done); err != nil || !hookRan.Load() {
+		t.Fatalf("Serve error = %v, cleanup ran = %t", err, hookRan.Load())
+	}
+}
+
 func TestServeTransportWaitsForAllServeLoopsBeforeHooks(t *testing.T) {
 	app := newShutdownTestApp(time.Second)
 	var hookCalls int

@@ -1,0 +1,774 @@
+github.com/ulims/opengo APIResponse.field CorrelationID string tag=json:"correlationId,omitempty"
+github.com/ulims/opengo APIResponse.field Data any tag=json:"data"
+github.com/ulims/opengo APIResponse.field Environment string tag=json:"environment,omitempty"
+github.com/ulims/opengo APIResponse.field Error *string tag=json:"error"
+github.com/ulims/opengo APIResponse.field ErrorCode *string tag=json:"errorCode,omitempty"
+github.com/ulims/opengo APIResponse.field Errors []FieldError tag=json:"errors,omitempty"
+github.com/ulims/opengo APIResponse.field Guidance any tag=json:"guidance,omitempty"
+github.com/ulims/opengo APIResponse.field IdempotencyKey string tag=json:"idempotencyKey,omitempty"
+github.com/ulims/opengo APIResponse.field InstanceID string tag=json:"instanceId,omitempty"
+github.com/ulims/opengo APIResponse.field Message string tag=json:"message"
+github.com/ulims/opengo APIResponse.field Meta any tag=json:"meta"
+github.com/ulims/opengo APIResponse.field Method string tag=json:"method"
+github.com/ulims/opengo APIResponse.field Path string tag=json:"path"
+github.com/ulims/opengo APIResponse.field RequestID string tag=json:"requestId,omitempty"
+github.com/ulims/opengo APIResponse.field ResponseTime string tag=json:"responseTime,omitempty"
+github.com/ulims/opengo APIResponse.field StatusCode int tag=json:"statusCode"
+github.com/ulims/opengo APIResponse.field Success bool tag=json:"success"
+github.com/ulims/opengo APIResponse.field Timestamp string tag=json:"timestamp"
+github.com/ulims/opengo APIResponse.field TraceID string tag=json:"traceId,omitempty"
+github.com/ulims/opengo APIResponse.field Version string tag=json:"version,omitempty"
+github.com/ulims/opengo App.field RouterGroup *RouterGroup tag=
+github.com/ulims/opengo Config.field AdvancedFormMapping bool tag=
+github.com/ulims/opengo Config.field AllowUnknownFields bool tag=
+github.com/ulims/opengo Config.field BodyLimit int64 tag=
+github.com/ulims/opengo Config.field CleanPath bool tag=
+github.com/ulims/opengo Config.field Codecs map[string]MediaCodec tag=
+github.com/ulims/opengo Config.field DebugRoute func(DebugRouteInfo) tag=
+github.com/ulims/opengo Config.field DisableMethodNotAllowed bool tag=
+github.com/ulims/opengo Config.field Environment string tag=
+github.com/ulims/opengo Config.field ErrorHandler func(c *Context, err error) tag=
+github.com/ulims/opengo Config.field ErrorMapper func(err error) *Error tag=
+github.com/ulims/opengo Config.field IdentityFunc func(r *net/http.Request) Identity tag=
+github.com/ulims/opengo Config.field InstanceID string tag=
+github.com/ulims/opengo Config.field JSON JSONCodec tag=
+github.com/ulims/opengo Config.field JSONUseNumber bool tag=
+github.com/ulims/opengo Config.field KeepEscapedPathValues bool tag=
+github.com/ulims/opengo Config.field Logger *log/slog.Logger tag=
+github.com/ulims/opengo Config.field MaxMultipartMemory int64 tag=
+github.com/ulims/opengo Config.field Mode Mode tag=
+github.com/ulims/opengo Config.field Name string tag=
+github.com/ulims/opengo Config.field RedirectFixedPath bool tag=
+github.com/ulims/opengo Config.field RedirectTrailingSlash bool tag=
+github.com/ulims/opengo Config.field ReloadHTML bool tag=
+github.com/ulims/opengo Config.field Renderer Renderer tag=
+github.com/ulims/opengo Config.field SecureJSONPrefix string tag=
+github.com/ulims/opengo Config.field Server ServerConfig tag=
+github.com/ulims/opengo Config.field UseEscapedPath bool tag=
+github.com/ulims/opengo Config.field UseRawPath bool tag=
+github.com/ulims/opengo Config.field Validator Validator tag=
+github.com/ulims/opengo Config.field Version string tag=
+github.com/ulims/opengo Config.field YAML YAMLCodec tag=
+github.com/ulims/opengo DebugRouteInfo.field HandlerName string tag=
+github.com/ulims/opengo DebugRouteInfo.field Method string tag=
+github.com/ulims/opengo DebugRouteInfo.field MiddlewareCount int tag=
+github.com/ulims/opengo DebugRouteInfo.field Pattern string tag=
+github.com/ulims/opengo Error.field Code string tag=
+github.com/ulims/opengo Error.field Fields []FieldError tag=
+github.com/ulims/opengo Error.field Guidance any tag=
+github.com/ulims/opengo Error.field Internal error tag=
+github.com/ulims/opengo Error.field Message string tag=
+github.com/ulims/opengo Error.field Status int tag=
+github.com/ulims/opengo FieldError.field Code string tag=json:"code,omitempty"
+github.com/ulims/opengo FieldError.field Field string tag=json:"field"
+github.com/ulims/opengo FieldError.field Message string tag=json:"message"
+github.com/ulims/opengo HealthCheck.field Check func(ctx context.Context) error tag=
+github.com/ulims/opengo HealthCheck.field Name string tag=
+github.com/ulims/opengo HealthCheck.field Timeout time.Duration tag=
+github.com/ulims/opengo Identity.field CorrelationID string tag=
+github.com/ulims/opengo Identity.field RequestID string tag=
+github.com/ulims/opengo Identity.field TraceID string tag=
+github.com/ulims/opengo Negotiation.field CodecData map[string]any tag=
+github.com/ulims/opengo Negotiation.field Data any tag=
+github.com/ulims/opengo Negotiation.field HTMLData any tag=
+github.com/ulims/opengo Negotiation.field HTMLName string tag=
+github.com/ulims/opengo Negotiation.field JSONData any tag=
+github.com/ulims/opengo Negotiation.field Offered []string tag=
+github.com/ulims/opengo Negotiation.field XMLData any tag=
+github.com/ulims/opengo Negotiation.field YAMLData any tag=
+github.com/ulims/opengo OpenAPIConfig.field BearerAuth bool tag=
+github.com/ulims/opengo OpenAPIConfig.field Customize func(doc map[string]any) tag=
+github.com/ulims/opengo OpenAPIConfig.field Description string tag=
+github.com/ulims/opengo OpenAPIConfig.field SecuritySchemes map[string]any tag=
+github.com/ulims/opengo OpenAPIConfig.field Servers []string tag=
+github.com/ulims/opengo OpenAPIConfig.field Title string tag=
+github.com/ulims/opengo OpenAPIConfig.field Version string tag=
+github.com/ulims/opengo Page.field Items []T tag=
+github.com/ulims/opengo Page.field Meta PageMeta tag=
+github.com/ulims/opengo PageMeta.field EndCursor string tag=json:"endCursor,omitempty"
+github.com/ulims/opengo PageMeta.field HasNextPage bool tag=json:"hasNextPage"
+github.com/ulims/opengo PageMeta.field HasPreviousPage bool tag=json:"hasPreviousPage"
+github.com/ulims/opengo PageMeta.field Limit int tag=json:"limit"
+github.com/ulims/opengo PageMeta.field Page int tag=json:"page,omitempty"
+github.com/ulims/opengo PageMeta.field SortBy string tag=json:"sortBy,omitempty"
+github.com/ulims/opengo PageMeta.field SortOrder string tag=json:"sortOrder,omitempty"
+github.com/ulims/opengo PageMeta.field StartCursor string tag=json:"startCursor,omitempty"
+github.com/ulims/opengo PageMeta.field TotalCount *int64 tag=json:"totalCount,omitempty"
+github.com/ulims/opengo PageMeta.field TotalPages *int tag=json:"totalPages,omitempty"
+github.com/ulims/opengo PageMeta.field Type string tag=json:"type"
+github.com/ulims/opengo RecordedError.field Err error tag=
+github.com/ulims/opengo RecordedError.field Meta any tag=
+github.com/ulims/opengo RecordedError.field Type ErrorType tag=
+github.com/ulims/opengo Route.field Method string tag=
+github.com/ulims/opengo Route.field Pattern string tag=
+github.com/ulims/opengo RouteInfo.field Method string tag=
+github.com/ulims/opengo RouteInfo.field Name string tag=
+github.com/ulims/opengo RouteInfo.field Pattern string tag=
+github.com/ulims/opengo SSEvent.field Data any tag=
+github.com/ulims/opengo SSEvent.field Event string tag=
+github.com/ulims/opengo SSEvent.field ID string tag=
+github.com/ulims/opengo SSEvent.field Retry int tag=
+github.com/ulims/opengo ServerConfig.field DrainDelay time.Duration tag=
+github.com/ulims/opengo ServerConfig.field H2C bool tag=
+github.com/ulims/opengo ServerConfig.field IdleTimeout time.Duration tag=
+github.com/ulims/opengo ServerConfig.field MaxHeaderBytes int tag=
+github.com/ulims/opengo ServerConfig.field ReadHeaderTimeout time.Duration tag=
+github.com/ulims/opengo ServerConfig.field ReadTimeout time.Duration tag=
+github.com/ulims/opengo ServerConfig.field ShutdownTimeout time.Duration tag=
+github.com/ulims/opengo ServerConfig.field TLSCertFile string tag=
+github.com/ulims/opengo ServerConfig.field TLSKeyFile string tag=
+github.com/ulims/opengo ServerConfig.field WriteTimeout time.Duration tag=
+github.com/ulims/opengo StaticOptions.field ListDirectories bool tag=
+github.com/ulims/opengo const CodeBusinessRule untyped string = "BUSINESS_RULE_VIOLATION"
+github.com/ulims/opengo const CodeClientClosed untyped string = "CLIENT_CLOSED_REQUEST"
+github.com/ulims/opengo const CodeConflict untyped string = "CONFLICT"
+github.com/ulims/opengo const CodeExternalService untyped string = "EXTERNAL_SERVICE_ERROR"
+github.com/ulims/opengo const CodeForbidden untyped string = "FORBIDDEN"
+github.com/ulims/opengo const CodeInternal untyped string = "INTERNAL_SERVER_ERROR"
+github.com/ulims/opengo const CodeMethodNotAllowed untyped string = "METHOD_NOT_ALLOWED"
+github.com/ulims/opengo const CodeNotAcceptable untyped string = "NOT_ACCEPTABLE"
+github.com/ulims/opengo const CodeNotFound untyped string = "NOT_FOUND"
+github.com/ulims/opengo const CodePayloadTooLarge untyped string = "PAYLOAD_TOO_LARGE"
+github.com/ulims/opengo const CodeRouteNotFound untyped string = "ROUTE_NOT_FOUND"
+github.com/ulims/opengo const CodeServiceUnavailable untyped string = "SERVICE_UNAVAILABLE"
+github.com/ulims/opengo const CodeTimeout untyped string = "REQUEST_TIMEOUT"
+github.com/ulims/opengo const CodeTooManyRequests untyped string = "TOO_MANY_REQUESTS"
+github.com/ulims/opengo const CodeUnauthorized untyped string = "UNAUTHORIZED"
+github.com/ulims/opengo const CodeUnsupportedMediaType untyped string = "UNSUPPORTED_MEDIA_TYPE"
+github.com/ulims/opengo const CodeValidationFailed untyped string = "VALIDATION_FAILED"
+github.com/ulims/opengo const DebugMode Mode = "debug"
+github.com/ulims/opengo const ErrorTypeBind ErrorType = 4
+github.com/ulims/opengo const ErrorTypePrivate ErrorType = 1
+github.com/ulims/opengo const ErrorTypePublic ErrorType = 2
+github.com/ulims/opengo const MIMEBSON untyped string = "application/bson"
+github.com/ulims/opengo const MIMEHTML untyped string = "text/html"
+github.com/ulims/opengo const MIMEJSON untyped string = "application/json"
+github.com/ulims/opengo const MIMEMsgPack untyped string = "application/msgpack"
+github.com/ulims/opengo const MIMEPDF untyped string = "application/pdf"
+github.com/ulims/opengo const MIMEProtobuf untyped string = "application/x-protobuf"
+github.com/ulims/opengo const MIMETOML untyped string = "application/toml"
+github.com/ulims/opengo const MIMEText untyped string = "text/plain"
+github.com/ulims/opengo const MIMEXML untyped string = "application/xml"
+github.com/ulims/opengo const MIMEXML2 untyped string = "text/xml"
+github.com/ulims/opengo const MIMEYAML untyped string = "application/yaml"
+github.com/ulims/opengo const MethodQuery untyped string = "QUERY"
+github.com/ulims/opengo const ReleaseMode Mode = "release"
+github.com/ulims/opengo const StatusClientClosedRequest untyped int = 499
+github.com/ulims/opengo const TestMode Mode = "test"
+github.com/ulims/opengo func (*App).Config() Config
+github.com/ulims/opengo func (*App).Health(r Router, checks ...HealthCheck)
+github.com/ulims/opengo func (*App).LoadHTMLFS(fsys io/fs.FS, patterns ...string)
+github.com/ulims/opengo func (*App).LoadHTMLFiles(files ...string)
+github.com/ulims/opengo func (*App).LoadHTMLGlob(pattern string)
+github.com/ulims/opengo func (*App).Logger() *log/slog.Logger
+github.com/ulims/opengo func (*App).Mode() Mode
+github.com/ulims/opengo func (*App).MustURL(name string, params ...string) string
+github.com/ulims/opengo func (*App).NewHandlerContext(w net/http.ResponseWriter, r *net/http.Request) *Context
+github.com/ulims/opengo func (*App).NoMethod(h HandlerFunc)
+github.com/ulims/opengo func (*App).NoRoute(h HandlerFunc)
+github.com/ulims/opengo func (*App).OnShutdown(fn func(ctx context.Context) error)
+github.com/ulims/opengo func (*App).OpenAPI(cfg OpenAPIConfig) map[string]any
+github.com/ulims/opengo func (*App).RouteByName(name string) (*Route, bool)
+github.com/ulims/opengo func (*App).Routes() []RouteInfo
+github.com/ulims/opengo func (*App).Serve(ctx context.Context, ln net.Listener) error
+github.com/ulims/opengo func (*App).ServeHTTP(w net/http.ResponseWriter, r *net/http.Request)
+github.com/ulims/opengo func (*App).ServeOpenAPI(path string, cfg OpenAPIConfig) *Route
+github.com/ulims/opengo func (*App).ServeTransport(ctx context.Context, serve func() error, shutdown func(context.Context) error) error
+github.com/ulims/opengo func (*App).ServerSettings() ServerConfig
+github.com/ulims/opengo func (*App).SetFuncMap(fm html/template.FuncMap)
+github.com/ulims/opengo func (*App).SetHTMLDelims(left string, right string)
+github.com/ulims/opengo func (*App).SetHTMLTemplate(t *html/template.Template)
+github.com/ulims/opengo func (*App).ShuttingDown() bool
+github.com/ulims/opengo func (*App).Start(addr string) error
+github.com/ulims/opengo func (*App).StartContext(ctx context.Context, addr string) error
+github.com/ulims/opengo func (*App).StartFD(ctx context.Context, fd uintptr) error
+github.com/ulims/opengo func (*App).StartTLS(addr string, certFile string, keyFile string) error
+github.com/ulims/opengo func (*App).URL(name string, params ...string) (string, error)
+github.com/ulims/opengo func (*Context).ASCIIJSON(status int, v any) error
+github.com/ulims/opengo func (*Context).Accepted(data any) error
+github.com/ulims/opengo func (*Context).AddParam(name string, value string)
+github.com/ulims/opengo func (*Context).App() *App
+github.com/ulims/opengo func (*Context).AsContext() context.Context
+github.com/ulims/opengo func (*Context).Attachment(filePath string, filename string) error
+github.com/ulims/opengo func (*Context).Bind(dst any) error
+github.com/ulims/opengo func (*Context).BindBody(dst any) error
+github.com/ulims/opengo func (*Context).BindForm(dst any) error
+github.com/ulims/opengo func (*Context).BindHeader(dst any) error
+github.com/ulims/opengo func (*Context).BindPlain(dst any) error
+github.com/ulims/opengo func (*Context).BindQuery(dst any) error
+github.com/ulims/opengo func (*Context).BindURI(dst any) error
+github.com/ulims/opengo func (*Context).BindWith(dst any, binder Binder) error
+github.com/ulims/opengo func (*Context).BindXML(dst any) error
+github.com/ulims/opengo func (*Context).BindYAML(dst any) error
+github.com/ulims/opengo func (*Context).Blob(status int, contentType string, b []byte) error
+github.com/ulims/opengo func (*Context).Body() ([]byte, error)
+github.com/ulims/opengo func (*Context).ContentType() string
+github.com/ulims/opengo func (*Context).Context() context.Context
+github.com/ulims/opengo func (*Context).ContextValue(key any) any
+github.com/ulims/opengo func (*Context).Cookie(name string) (string, error)
+github.com/ulims/opengo func (*Context).Copy() *Context
+github.com/ulims/opengo func (*Context).CorrelationID() string
+github.com/ulims/opengo func (*Context).Created(data any) error
+github.com/ulims/opengo func (*Context).DataFromReader(status int, length int64, contentType string, r io.Reader, headers net/http.Header) error
+github.com/ulims/opengo func (*Context).DefaultPostForm(name string, def string) string
+github.com/ulims/opengo func (*Context).DefaultQuery(name string, def string) string
+github.com/ulims/opengo func (*Context).Delete(key string)
+github.com/ulims/opengo func (*Context).DeleteCookie(name string, path string)
+github.com/ulims/opengo func (*Context).DeleteValue(key any)
+github.com/ulims/opengo func (*Context).Encode(status int, mediaType string, v any) error
+github.com/ulims/opengo func (*Context).Err() error
+github.com/ulims/opengo func (*Context).Error(err error)
+github.com/ulims/opengo func (*Context).File(filePath string) error
+github.com/ulims/opengo func (*Context).FileFS(fsys io/fs.FS, name string) error
+github.com/ulims/opengo func (*Context).FormFile(name string) (*mime/multipart.FileHeader, error)
+github.com/ulims/opengo func (*Context).FormValue(name string) string
+github.com/ulims/opengo func (*Context).Get(key string) (any, bool)
+github.com/ulims/opengo func (*Context).GetPostForm(name string) (string, bool)
+github.com/ulims/opengo func (*Context).GetPostFormArray(name string) ([]string, bool)
+github.com/ulims/opengo func (*Context).GetPostFormMap(name string) (map[string]string, bool)
+github.com/ulims/opengo func (*Context).GetQuery(name string) (string, bool)
+github.com/ulims/opengo func (*Context).GetQueryArray(name string) ([]string, bool)
+github.com/ulims/opengo func (*Context).GetQueryMap(name string) (map[string]string, bool)
+github.com/ulims/opengo func (*Context).GetValue(key any) (any, bool)
+github.com/ulims/opengo func (*Context).HTML(status int, name string, data any) error
+github.com/ulims/opengo func (*Context).Handler() HandlerFunc
+github.com/ulims/opengo func (*Context).HandlerName() string
+github.com/ulims/opengo func (*Context).Header(name string) string
+github.com/ulims/opengo func (*Context).Identity() Identity
+github.com/ulims/opengo func (*Context).IndentedJSON(status int, v any) error
+github.com/ulims/opengo func (*Context).Inline(filePath string, filename string) error
+github.com/ulims/opengo func (*Context).IsWebSocket() bool
+github.com/ulims/opengo func (*Context).JSON(status int, v any) error
+github.com/ulims/opengo func (*Context).JSONP(status int, callback string, v any) error
+github.com/ulims/opengo func (*Context).Method() string
+github.com/ulims/opengo func (*Context).MultipartForm() (*mime/multipart.Form, error)
+github.com/ulims/opengo func (*Context).Negotiate(status int, n Negotiation) error
+github.com/ulims/opengo func (*Context).NegotiateFormat(offered ...string) string
+github.com/ulims/opengo func (*Context).NoContent(status int) error
+github.com/ulims/opengo func (*Context).OK(data any) error
+github.com/ulims/opengo func (*Context).PDF(status int, data []byte) error
+github.com/ulims/opengo func (*Context).Paginated(data any, page PageMeta) error
+github.com/ulims/opengo func (*Context).Param(name string) string
+github.com/ulims/opengo func (*Context).ParamInt(name string) (int, error)
+github.com/ulims/opengo func (*Context).ParamUUID(name string) (string, error)
+github.com/ulims/opengo func (*Context).Params() map[string]string
+github.com/ulims/opengo func (*Context).Path() string
+github.com/ulims/opengo func (*Context).PostForm(name string) string
+github.com/ulims/opengo func (*Context).PostFormArray(name string) []string
+github.com/ulims/opengo func (*Context).PostFormMap(name string) map[string]string
+github.com/ulims/opengo func (*Context).PureJSON(status int, v any) error
+github.com/ulims/opengo func (*Context).Query(name string) string
+github.com/ulims/opengo func (*Context).QueryArray(name string) []string
+github.com/ulims/opengo func (*Context).QueryBool(name string, def bool) (bool, error)
+github.com/ulims/opengo func (*Context).QueryDefault(name string, def string) string
+github.com/ulims/opengo func (*Context).QueryInt(name string, def int) (int, error)
+github.com/ulims/opengo func (*Context).QueryMap(name string) map[string]string
+github.com/ulims/opengo func (*Context).QueryValues() net/url.Values
+github.com/ulims/opengo func (*Context).RealIP() string
+github.com/ulims/opengo func (*Context).RecordError(err error, kind ErrorType, meta any)
+github.com/ulims/opengo func (*Context).RecordedErrors(mask ErrorType) []RecordedError
+github.com/ulims/opengo func (*Context).Redirect(status int, url string) error
+github.com/ulims/opengo func (*Context).Redispatch(target string) error
+github.com/ulims/opengo func (*Context).RemoteAddr() string
+github.com/ulims/opengo func (*Context).Render(status int, contentType string, renderer ResponseRenderer) error
+github.com/ulims/opengo func (*Context).Request() *net/http.Request
+github.com/ulims/opengo func (*Context).RequestID() string
+github.com/ulims/opengo func (*Context).Response() *ResponseWriter
+github.com/ulims/opengo func (*Context).Route() *Route
+github.com/ulims/opengo func (*Context).RoutePattern() string
+github.com/ulims/opengo func (*Context).SSE() *SSE
+github.com/ulims/opengo func (*Context).SaveUploadedFile(fh *mime/multipart.FileHeader, dir string, name string) error
+github.com/ulims/opengo func (*Context).SaveUploadedFileWithMode(fh *mime/multipart.FileHeader, dir string, name string, dirMode os.FileMode) error
+github.com/ulims/opengo func (*Context).Scheme() string
+github.com/ulims/opengo func (*Context).SecureJSON(status int, v any) error
+github.com/ulims/opengo func (*Context).Set(key string, value any)
+github.com/ulims/opengo func (*Context).SetAccepted(formats ...string)
+github.com/ulims/opengo func (*Context).SetBodyLimit(n int64)
+github.com/ulims/opengo func (*Context).SetClientIP(ip string)
+github.com/ulims/opengo func (*Context).SetContext(ctx context.Context)
+github.com/ulims/opengo func (*Context).SetContextValue(key any, val any)
+github.com/ulims/opengo func (*Context).SetCookie(ck *net/http.Cookie)
+github.com/ulims/opengo func (*Context).SetHeader(name string, value string)
+github.com/ulims/opengo func (*Context).SetIdentity(id Identity)
+github.com/ulims/opengo func (*Context).SetPrincipal(p any)
+github.com/ulims/opengo func (*Context).SetRequest(r *net/http.Request)
+github.com/ulims/opengo func (*Context).SetScheme(scheme string)
+github.com/ulims/opengo func (*Context).SetValue(key any, value any)
+github.com/ulims/opengo func (*Context).StartTime() time.Time
+github.com/ulims/opengo func (*Context).Status(status int)
+github.com/ulims/opengo func (*Context).Stream(status int, contentType string, r io.Reader) error
+github.com/ulims/opengo func (*Context).StreamSteps(status int, contentType string, step func(io.Writer) (bool, error)) error
+github.com/ulims/opengo func (*Context).String(status int, s string) error
+github.com/ulims/opengo func (*Context).Success(status int, message string, data any) error
+github.com/ulims/opengo func (*Context).SuccessMeta(status int, message string, data any, meta any) error
+github.com/ulims/opengo func (*Context).TraceID() string
+github.com/ulims/opengo func (*Context).Validate(v any) error
+github.com/ulims/opengo func (*Context).WithValue(key any, value any)
+github.com/ulims/opengo func (*Context).Writer() net/http.ResponseWriter
+github.com/ulims/opengo func (*Context).XML(status int, v any) error
+github.com/ulims/opengo func (*Context).YAML(status int, v any) error
+github.com/ulims/opengo func (*Error).Error() string
+github.com/ulims/opengo func (*Error).Is(target error) bool
+github.com/ulims/opengo func (*Error).Unwrap() error
+github.com/ulims/opengo func (*Error).WithFields(fields ...FieldError) *Error
+github.com/ulims/opengo func (*Error).WithGuidance(g any) *Error
+github.com/ulims/opengo func (*Error).WithInternal(cause error) *Error
+github.com/ulims/opengo func (*Error).WithMessage(msg string) *Error
+github.com/ulims/opengo func (*ResponseWriter).Before(fn func())
+github.com/ulims/opengo func (*ResponseWriter).Committed() bool
+github.com/ulims/opengo func (*ResponseWriter).Flush()
+github.com/ulims/opengo func (*ResponseWriter).Header() net/http.Header
+github.com/ulims/opengo func (*ResponseWriter).Hijack() (net.Conn, *bufio.ReadWriter, error)
+github.com/ulims/opengo func (*ResponseWriter).Pusher() net/http.Pusher
+github.com/ulims/opengo func (*ResponseWriter).Size() int64
+github.com/ulims/opengo func (*ResponseWriter).Status() int
+github.com/ulims/opengo func (*ResponseWriter).Unwrap() net/http.ResponseWriter
+github.com/ulims/opengo func (*ResponseWriter).Wrap(fn func(net/http.ResponseWriter) net/http.ResponseWriter)
+github.com/ulims/opengo func (*ResponseWriter).Write(b []byte) (int, error)
+github.com/ulims/opengo func (*ResponseWriter).WriteHeader(status int)
+github.com/ulims/opengo func (*Route).BodyLimit(n int64) *Route
+github.com/ulims/opengo func (*Route).Deprecated(sunset ...string) *Route
+github.com/ulims/opengo func (*Route).Describe(s string) *Route
+github.com/ulims/opengo func (*Route).Errors(errs ...*Error) *Route
+github.com/ulims/opengo func (*Route).GetName() string
+github.com/ulims/opengo func (*Route).Handler() HandlerFunc
+github.com/ulims/opengo func (*Route).HandlerName() string
+github.com/ulims/opengo func (*Route).Hide() *Route
+github.com/ulims/opengo func (*Route).Meta(key string, value any) *Route
+github.com/ulims/opengo func (*Route).MiddlewareNames() []string
+github.com/ulims/opengo func (*Route).Name(name string) *Route
+github.com/ulims/opengo func (*Route).OperationID(id string) *Route
+github.com/ulims/opengo func (*Route).Response(status int, description string, body any) *Route
+github.com/ulims/opengo func (*Route).Security(schemes ...string) *Route
+github.com/ulims/opengo func (*Route).Summary(s string) *Route
+github.com/ulims/opengo func (*Route).Tags(tags ...string) *Route
+github.com/ulims/opengo func (*Route).Timeout(d time.Duration) *Route
+github.com/ulims/opengo func (*Route).Use(mw ...Middleware) *Route
+github.com/ulims/opengo func (*Route).Value(key string) any
+github.com/ulims/opengo func (*RouterGroup).Add(method string, path string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).Any(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).DELETE(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).GET(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).Group(prefix string, mw ...Middleware) Router
+github.com/ulims/opengo func (*RouterGroup).HEAD(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).Handle(pattern string, h net/http.Handler)
+github.com/ulims/opengo func (*RouterGroup).HandleFunc(pattern string, h net/http.HandlerFunc)
+github.com/ulims/opengo func (*RouterGroup).Match(methods []string, p string, h HandlerFunc, mw ...Middleware) []*Route
+github.com/ulims/opengo func (*RouterGroup).Mount(prefix string, h net/http.Handler)
+github.com/ulims/opengo func (*RouterGroup).OPTIONS(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).PATCH(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).POST(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).PUT(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).Prefix() string
+github.com/ulims/opengo func (*RouterGroup).QUERY(p string, h HandlerFunc, mw ...Middleware) *Route
+github.com/ulims/opengo func (*RouterGroup).Register(modules ...Module)
+github.com/ulims/opengo func (*RouterGroup).Route(prefix string, fn func(r Router)) Router
+github.com/ulims/opengo func (*RouterGroup).Static(prefix string, root string) *Route
+github.com/ulims/opengo func (*RouterGroup).StaticFS(prefix string, fsys io/fs.FS) *Route
+github.com/ulims/opengo func (*RouterGroup).StaticFSWithOptions(prefix string, fsys io/fs.FS, opts StaticOptions) *Route
+github.com/ulims/opengo func (*RouterGroup).StaticFile(p string, file string) *Route
+github.com/ulims/opengo func (*RouterGroup).StaticFileFS(p string, fsys io/fs.FS, name string) *Route
+github.com/ulims/opengo func (*RouterGroup).Use(mw ...Middleware)
+github.com/ulims/opengo func (*RouterGroup).UseHTTP(mw ...func(net/http.Handler) net/http.Handler)
+github.com/ulims/opengo func (*RouterGroup).With(mw ...Middleware) Router
+github.com/ulims/opengo func (*SSE).Comment(text string) error
+github.com/ulims/opengo func (*SSE).Send(ev SSEvent) error
+github.com/ulims/opengo func (*TagValidator).RegisterRule(name string, r Rule)
+github.com/ulims/opengo func (*TagValidator).Validate(v any) error
+github.com/ulims/opengo func (BinderFunc).Bind(c *Context, dst any) error
+github.com/ulims/opengo func (BodyBinderFunc).Bind(c *Context, dst any) error
+github.com/ulims/opengo func (Empty).MarshalJSON() ([]byte, error)
+github.com/ulims/opengo func (EnterpriseRenderer).RenderError(c *Context, e *Error) any
+github.com/ulims/opengo func (EnterpriseRenderer).RenderSuccess(c *Context, status int, message string, data any, meta any) any
+github.com/ulims/opengo func (H).MarshalXML(e *encoding/xml.Encoder, start encoding/xml.StartElement) error
+github.com/ulims/opengo func (Identity).Resolve() Identity
+github.com/ulims/opengo func (MinimalRenderer).RenderError(c *Context, e *Error) any
+github.com/ulims/opengo func (MinimalRenderer).RenderSuccess(_ *Context, _ int, _ string, data any, meta any) any
+github.com/ulims/opengo func (ModuleFunc).Register(r Router)
+github.com/ulims/opengo func (Page[T]).Respond(c *Context, _ int, _ string) error
+github.com/ulims/opengo func (ResponseRendererFunc).Render(w io.Writer) error
+github.com/ulims/opengo func (StdJSON).Marshal(v any) ([]byte, error)
+github.com/ulims/opengo func (StdJSON).NewDecoder(r io.Reader) JSONDecoder
+github.com/ulims/opengo func (ValidatorFunc).Validate(v any) error
+github.com/ulims/opengo func AsError(err error) *Error
+github.com/ulims/opengo func BindAs[T any](c *Context) (T, error)
+github.com/ulims/opengo func BusinessRule(message string) *Error
+github.com/ulims/opengo func ClientIPFrom(ctx context.Context) string
+github.com/ulims/opengo func Conflict(message string) *Error
+github.com/ulims/opengo func CorrelationIDFrom(ctx context.Context) string
+github.com/ulims/opengo func CursorPage(limit int, start string, end string, hasNext bool, hasPrev bool) PageMeta
+github.com/ulims/opengo func DefaultValidator() *TagValidator
+github.com/ulims/opengo func External(service string, message string) *Error
+github.com/ulims/opengo func Forbidden(message string) *Error
+github.com/ulims/opengo func FromHTTP(mw func(net/http.Handler) net/http.Handler) Middleware
+github.com/ulims/opengo func FromRequest(r *net/http.Request) *Context
+github.com/ulims/opengo func HandleCommand[In any](fn func(ctx context.Context, in In) error, opts ...HandleOption) HandlerFunc
+github.com/ulims/opengo func HandleCtx[In, Out any](fn func(c *Context, in In) (Out, error), opts ...HandleOption) HandlerFunc
+github.com/ulims/opengo func HandleNoInput[Out any](fn func(ctx context.Context) (Out, error), opts ...HandleOption) HandlerFunc
+github.com/ulims/opengo func Handle[In, Out any](fn func(ctx context.Context, in In) (Out, error), opts ...HandleOption) HandlerFunc
+github.com/ulims/opengo func IdentityFrom(ctx context.Context) Identity
+github.com/ulims/opengo func Internal(message string) *Error
+github.com/ulims/opengo func IsUUID(s string) bool
+github.com/ulims/opengo func MapFormWithTag(dst any, values map[string][]string, tag string) error
+github.com/ulims/opengo func ModeFromEnv() Mode
+github.com/ulims/opengo func MustValue[T any](c *Context, key string) T
+github.com/ulims/opengo func New(cfgs ...Config) *App
+github.com/ulims/opengo func NewError(status int, code string, message string) *Error
+github.com/ulims/opengo func NewTagValidator() *TagValidator
+github.com/ulims/opengo func NormalizeErrorCode(code string) string
+github.com/ulims/opengo func NotFound(resource string, id string) *Error
+github.com/ulims/opengo func NotFoundMessage(message string) *Error
+github.com/ulims/opengo func OffsetPage(page int, limit int, total int64) PageMeta
+github.com/ulims/opengo func PrincipalFrom[T any](ctx context.Context) (T, bool)
+github.com/ulims/opengo func Principal[T any](c *Context) (T, bool)
+github.com/ulims/opengo func RequestIDFrom(ctx context.Context) string
+github.com/ulims/opengo func RoutePattern(r *net/http.Request) string
+github.com/ulims/opengo func SafeFilename(name string) string
+github.com/ulims/opengo func ServiceUnavailable(message string) *Error
+github.com/ulims/opengo func TooManyRequests(message string) *Error
+github.com/ulims/opengo func TraceIDFrom(ctx context.Context) string
+github.com/ulims/opengo func URLParam(r *net/http.Request, name string) string
+github.com/ulims/opengo func Unauthorized(message string) *Error
+github.com/ulims/opengo func Validation(message string) *Error
+github.com/ulims/opengo func ValidationFields(message string, fields ...FieldError) *Error
+github.com/ulims/opengo func ValueForKey[T any](c *Context, key any) (T, bool)
+github.com/ulims/opengo func Value[T any](c *Context, key string) (T, bool)
+github.com/ulims/opengo func WithClientIP(ctx context.Context, ip string) context.Context
+github.com/ulims/opengo func WithIdentity(ctx context.Context, id Identity) context.Context
+github.com/ulims/opengo func WithMessage(message string) HandleOption
+github.com/ulims/opengo func WithPrincipal(ctx context.Context, principal any) context.Context
+github.com/ulims/opengo func WithStatus(status int) HandleOption
+github.com/ulims/opengo func WrapFunc(h net/http.HandlerFunc) HandlerFunc
+github.com/ulims/opengo func WrapHandler(h net/http.Handler) HandlerFunc
+github.com/ulims/opengo type APIResponse struct
+github.com/ulims/opengo type App struct
+github.com/ulims/opengo type BindUnmarshaler interface{UnmarshalParam(param string) error}
+github.com/ulims/opengo type Binder interface{Bind(c *Context, dst any) error}
+github.com/ulims/opengo type BinderFunc func(c *Context, dst any) error
+github.com/ulims/opengo type BodyBinderFunc func(body []byte, dst any) error
+github.com/ulims/opengo type Config struct
+github.com/ulims/opengo type Context struct
+github.com/ulims/opengo type DebugRouteInfo struct
+github.com/ulims/opengo type Empty struct
+github.com/ulims/opengo type EnterpriseRenderer struct
+github.com/ulims/opengo type Error struct
+github.com/ulims/opengo type ErrorType uint8
+github.com/ulims/opengo type FieldError struct
+github.com/ulims/opengo type H map[string]any
+github.com/ulims/opengo type HandleOption func(*handleOptions)
+github.com/ulims/opengo type HandlerFunc func(c *Context) error
+github.com/ulims/opengo type HealthCheck struct
+github.com/ulims/opengo type Identity struct
+github.com/ulims/opengo type JSONCodec interface{Marshal(v any) ([]byte, error); NewDecoder(r io.Reader) JSONDecoder}
+github.com/ulims/opengo type JSONDecoder interface{Decode(v any) error; DisallowUnknownFields(); More() bool}
+github.com/ulims/opengo type MediaCodec interface{Marshal(v any) ([]byte, error); Unmarshal(data []byte, dst any) error}
+github.com/ulims/opengo type Middleware func(next HandlerFunc) HandlerFunc
+github.com/ulims/opengo type MinimalRenderer struct
+github.com/ulims/opengo type Mode string
+github.com/ulims/opengo type Module interface{Register(r Router)}
+github.com/ulims/opengo type ModuleFunc func(r Router)
+github.com/ulims/opengo type Negotiation struct
+github.com/ulims/opengo type OpenAPIConfig struct
+github.com/ulims/opengo type PageMeta struct
+github.com/ulims/opengo type Page[T any] struct
+github.com/ulims/opengo type RecordedError struct
+github.com/ulims/opengo type Renderer interface{RenderError(c *Context, e *Error) any; RenderSuccess(c *Context, status int, message string, data any, meta any) any}
+github.com/ulims/opengo type Responder interface{Respond(c *Context, status int, message string) error}
+github.com/ulims/opengo type ResponseRenderer interface{Render(io.Writer) error}
+github.com/ulims/opengo type ResponseRendererFunc func(io.Writer) error
+github.com/ulims/opengo type ResponseWriter struct
+github.com/ulims/opengo type Route struct
+github.com/ulims/opengo type RouteInfo struct
+github.com/ulims/opengo type Router interface{Add(method string, path string, h HandlerFunc, mw ...Middleware) *Route; Any(path string, h HandlerFunc, mw ...Middleware) *Route; DELETE(path string, h HandlerFunc, mw ...Middleware) *Route; GET(path string, h HandlerFunc, mw ...Middleware) *Route; Group(prefix string, mw ...Middleware) Router; HEAD(path string, h HandlerFunc, mw ...Middleware) *Route; Handle(pattern string, h net/http.Handler); HandleFunc(pattern string, h net/http.HandlerFunc); Match(methods []string, path string, h HandlerFunc, mw ...Middleware) []*Route; Mount(prefix string, h net/http.Handler); OPTIONS(path string, h HandlerFunc, mw ...Middleware) *Route; PATCH(path string, h HandlerFunc, mw ...Middleware) *Route; POST(path string, h HandlerFunc, mw ...Middleware) *Route; PUT(path string, h HandlerFunc, mw ...Middleware) *Route; Prefix() string; Register(modules ...Module); Route(prefix string, fn func(r Router)) Router; Static(prefix string, root string) *Route; StaticFS(prefix string, fsys io/fs.FS) *Route; StaticFile(path string, file string) *Route; Use(mw ...Middleware); UseHTTP(mw ...func(net/http.Handler) net/http.Handler); With(mw ...Middleware) Router}
+github.com/ulims/opengo type RouterGroup struct
+github.com/ulims/opengo type Rule func(v reflect.Value, param string) (message string)
+github.com/ulims/opengo type SSE struct
+github.com/ulims/opengo type SSEvent struct
+github.com/ulims/opengo type ServerConfig struct
+github.com/ulims/opengo type StaticOptions struct
+github.com/ulims/opengo type StdJSON struct
+github.com/ulims/opengo type TagValidator struct
+github.com/ulims/opengo type Validator interface{Validate(v any) error}
+github.com/ulims/opengo type ValidatorFunc func(v any) error
+github.com/ulims/opengo type YAMLCodec interface{Marshal(v any) ([]byte, error); Unmarshal(data []byte, v any) error}
+github.com/ulims/opengo var ErrBodyRequired *Error
+github.com/ulims/opengo var ErrClientClosed *Error
+github.com/ulims/opengo var ErrFileNotFound *Error
+github.com/ulims/opengo var ErrInternal *Error
+github.com/ulims/opengo var ErrMethodNotAllowed *Error
+github.com/ulims/opengo var ErrNotAcceptable *Error
+github.com/ulims/opengo var ErrPayloadTooLarge *Error
+github.com/ulims/opengo var ErrRedispatchLoop *Error
+github.com/ulims/opengo var ErrRouteNotFound *Error
+github.com/ulims/opengo var ErrTimeout *Error
+github.com/ulims/opengo var ErrUnsupportedMedia *Error
+github.com/ulims/opengo var ErrYAMLNotConfigured *Error
+github.com/ulims/opengo/metrics Config.field Buckets []float64 tag=
+github.com/ulims/opengo/metrics Config.field ConstLabels map[string]string tag=
+github.com/ulims/opengo/metrics Config.field Namespace string tag=
+github.com/ulims/opengo/metrics Config.field NoRuntime bool tag=
+github.com/ulims/opengo/metrics Config.field Skip func(*github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/metrics func (*Collector).Endpoint() github.com/ulims/opengo.HandlerFunc
+github.com/ulims/opengo/metrics func (*Collector).Handler() net/http.Handler
+github.com/ulims/opengo/metrics func (*Collector).Middleware() github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/metrics func (*Collector).Render() []byte
+github.com/ulims/opengo/metrics func New(cfgs ...Config) *Collector
+github.com/ulims/opengo/metrics type Collector struct
+github.com/ulims/opengo/metrics type Config struct
+github.com/ulims/opengo/metrics var DefaultBuckets []float64
+github.com/ulims/opengo/middleware AuthConfig.field Authenticate func(c *github.com/ulims/opengo.Context) (principal any, err error) tag=
+github.com/ulims/opengo/middleware AuthConfig.field HasCredentials func(r *net/http.Request) bool tag=
+github.com/ulims/opengo/middleware AuthConfig.field Optional bool tag=
+github.com/ulims/opengo/middleware AuthConfig.field PublicRoutes []PublicRoute tag=
+github.com/ulims/opengo/middleware BasicPrincipal.field Username string tag=
+github.com/ulims/opengo/middleware CORSConfig.field AllowCredentials bool tag=
+github.com/ulims/opengo/middleware CORSConfig.field AllowHeaders []string tag=
+github.com/ulims/opengo/middleware CORSConfig.field AllowMethods []string tag=
+github.com/ulims/opengo/middleware CORSConfig.field AllowOrigins []string tag=
+github.com/ulims/opengo/middleware CORSConfig.field ExposeHeaders []string tag=
+github.com/ulims/opengo/middleware CORSConfig.field MaxAge int tag=
+github.com/ulims/opengo/middleware CSRFConfig.field CookieName string tag=
+github.com/ulims/opengo/middleware CSRFConfig.field CookiePath string tag=
+github.com/ulims/opengo/middleware CSRFConfig.field Domain string tag=
+github.com/ulims/opengo/middleware CSRFConfig.field FormField string tag=
+github.com/ulims/opengo/middleware CSRFConfig.field HeaderName string tag=
+github.com/ulims/opengo/middleware CSRFConfig.field MaxAge time.Duration tag=
+github.com/ulims/opengo/middleware CSRFConfig.field SameSite net/http.SameSite tag=
+github.com/ulims/opengo/middleware CSRFConfig.field Secure bool tag=
+github.com/ulims/opengo/middleware CSRFConfig.field Skip func(c *github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field Headers []string tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field LegacyForwardedSchemeHeaders bool tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field PlatformHeader string tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field RequireTrustedPlatformPeer bool tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field TrustForwardedScheme bool tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field TrustUnixSocket bool tag=
+github.com/ulims/opengo/middleware ClientIPConfig.field TrustedProxies []string tag=
+github.com/ulims/opengo/middleware ETagConfig.field MaxBody int tag=
+github.com/ulims/opengo/middleware ETagConfig.field Skip func(c *github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware ETagConfig.field Strong bool tag=
+github.com/ulims/opengo/middleware ErrorLoggerConfig.field Logger *log/slog.Logger tag=
+github.com/ulims/opengo/middleware ErrorLoggerConfig.field Types github.com/ulims/opengo.ErrorType tag=
+github.com/ulims/opengo/middleware GzipConfig.field Level int tag=
+github.com/ulims/opengo/middleware GzipConfig.field MinLength int tag=
+github.com/ulims/opengo/middleware GzipConfig.field Skip func(c *github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware LogEntry.field Bytes int64 tag=
+github.com/ulims/opengo/middleware LogEntry.field Color bool tag=
+github.com/ulims/opengo/middleware LogEntry.field Context *github.com/ulims/opengo.Context tag=
+github.com/ulims/opengo/middleware LogEntry.field Elapsed time.Duration tag=
+github.com/ulims/opengo/middleware LogEntry.field Fields []log/slog.Attr tag=
+github.com/ulims/opengo/middleware LogEntry.field Level log/slog.Level tag=
+github.com/ulims/opengo/middleware LogEntry.field Query string tag=
+github.com/ulims/opengo/middleware LogEntry.field Status int tag=
+github.com/ulims/opengo/middleware LogEntry.field Time time.Time tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Color bool tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Fields func(c *github.com/ulims/opengo.Context) []log/slog.Attr tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Formatter func(LogEntry) string tag=
+github.com/ulims/opengo/middleware LoggerConfig.field IncludeQuery bool tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Logger *log/slog.Logger tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Output io.Writer tag=
+github.com/ulims/opengo/middleware LoggerConfig.field Skip func(c *github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware LoggerConfig.field SkipPaths []string tag=
+github.com/ulims/opengo/middleware PublicRoute.field Method string tag=
+github.com/ulims/opengo/middleware PublicRoute.field Path string tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Burst int tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Key func(c *github.com/ulims/opengo.Context) string tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Limit int tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field MaxKeys int tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Now func() time.Time tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Skip func(c *github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware RateLimitConfig.field Window time.Duration tag=
+github.com/ulims/opengo/middleware RecoverConfig.field DisableStack bool tag=
+github.com/ulims/opengo/middleware RecoverConfig.field OnPanic func(c *github.com/ulims/opengo.Context, recovered any, stack []byte) tag=
+github.com/ulims/opengo/middleware RequestIDConfig.field Generator func() string tag=
+github.com/ulims/opengo/middleware RequestIDConfig.field OnIdentity func(ctx context.Context, id github.com/ulims/opengo.Identity) context.Context tag=
+github.com/ulims/opengo/middleware SecureConfig.field ContentSecurityPolicy string tag=
+github.com/ulims/opengo/middleware SecureConfig.field FrameOptions string tag=
+github.com/ulims/opengo/middleware SecureConfig.field HSTS bool tag=
+github.com/ulims/opengo/middleware SecureConfig.field HSTSMaxAge int tag=
+github.com/ulims/opengo/middleware SecureConfig.field HSTSPreload bool tag=
+github.com/ulims/opengo/middleware SecureConfig.field PermissionsPolicy string tag=
+github.com/ulims/opengo/middleware SecureConfig.field ReferrerPolicy string tag=
+github.com/ulims/opengo/middleware SpanContext.field Flags byte tag=
+github.com/ulims/opengo/middleware SpanContext.field Parent [8]byte tag=
+github.com/ulims/opengo/middleware SpanContext.field Remote bool tag=
+github.com/ulims/opengo/middleware SpanContext.field SpanID [8]byte tag=
+github.com/ulims/opengo/middleware SpanContext.field State string tag=
+github.com/ulims/opengo/middleware SpanContext.field TraceID [16]byte tag=
+github.com/ulims/opengo/middleware TraceConfig.field Sample func(*github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware TraceConfig.field Skip func(*github.com/ulims/opengo.Context) bool tag=
+github.com/ulims/opengo/middleware TraceConfig.field Tracer Tracer tag=
+github.com/ulims/opengo/middleware TraceConfig.field Untrusted bool tag=
+github.com/ulims/opengo/middleware const CodeCSRFInvalid untyped string = "CSRF_TOKEN_INVALID"
+github.com/ulims/opengo/middleware const GB int64 = 1073741824
+github.com/ulims/opengo/middleware const HeaderCorrelationID untyped string = "X-Correlation-Id"
+github.com/ulims/opengo/middleware const HeaderRequestID untyped string = "X-Request-Id"
+github.com/ulims/opengo/middleware const HeaderTraceID untyped string = "X-Trace-Id"
+github.com/ulims/opengo/middleware const HeaderTraceparent untyped string = "Traceparent"
+github.com/ulims/opengo/middleware const HeaderTracestate untyped string = "Tracestate"
+github.com/ulims/opengo/middleware const KB int64 = 1024
+github.com/ulims/opengo/middleware const MB int64 = 1048576
+github.com/ulims/opengo/middleware const PlatformCloudflare untyped string = "CF-Connecting-IP"
+github.com/ulims/opengo/middleware const PlatformFlyIO untyped string = "Fly-Client-IP"
+github.com/ulims/opengo/middleware const PlatformGoogleAppEngine untyped string = "X-Appengine-Remote-Addr"
+github.com/ulims/opengo/middleware func (SpanContext).IsValid() bool
+github.com/ulims/opengo/middleware func (SpanContext).Sampled() bool
+github.com/ulims/opengo/middleware func (SpanContext).SpanIDString() string
+github.com/ulims/opengo/middleware func (SpanContext).TraceIDString() string
+github.com/ulims/opengo/middleware func (SpanContext).Traceparent() string
+github.com/ulims/opengo/middleware func (TracerFunc).Start(c *github.com/ulims/opengo.Context, sc SpanContext) func(*github.com/ulims/opengo.Context, error)
+github.com/ulims/opengo/middleware func Auth(cfg AuthConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func BasicAuth(realm string, accounts map[string]string) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func BasicAuthForProxy(realm string, accounts map[string]string) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func BodyLimit(n int64) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CORS(cfg CORSConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CSRF(cfgs ...CSRFConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CSRFToken(c *github.com/ulims/opengo.Context) string
+github.com/ulims/opengo/middleware func ClientIP(trustedCIDRs ...string) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func ClientIPWithConfig(cfg ClientIPConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CrossOrigin(trustedOrigins ...string) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CustomRecovery(handler RecoveryHandler) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func CustomRecoveryWithWriter(out io.Writer, handler RecoveryHandler) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Default(cfgs ...github.com/ulims/opengo.Config) *github.com/ulims/opengo.App
+github.com/ulims/opengo/middleware func ETag(cfgs ...ETagConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func ErrorLogger(cfgs ...ErrorLoggerConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Gzip(cfgs ...GzipConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func InjectTrace(ctx context.Context, h net/http.Header)
+github.com/ulims/opengo/middleware func IsWebSocket(r *net/http.Request) bool
+github.com/ulims/opengo/middleware func Logger(cfgs ...LoggerConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func NewUUID() string
+github.com/ulims/opengo/middleware func OverrideTimeout(d time.Duration) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func ParseTraceparent(v string) (SpanContext, bool)
+github.com/ulims/opengo/middleware func ProxyPrincipal(c *github.com/ulims/opengo.Context) (BasicPrincipal, bool)
+github.com/ulims/opengo/middleware func RateLimit(cfg RateLimitConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Recover(cfgs ...RecoverConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func RequestID(cfgs ...RequestIDConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func RequireAuth[P any]() github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func RequireRoles[P any](rolesOf func(P) []string, required ...string) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Secure(cfgs ...SecureConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func SkipInfra(c *github.com/ulims/opengo.Context) bool
+github.com/ulims/opengo/middleware func SpanFrom(ctx context.Context) (SpanContext, bool)
+github.com/ulims/opengo/middleware func SpanOf(c *github.com/ulims/opengo.Context) (SpanContext, bool)
+github.com/ulims/opengo/middleware func Timeout(d time.Duration, skip ...func(*net/http.Request) bool) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Timing() github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware func Trace(cfgs ...TraceConfig) github.com/ulims/opengo.Middleware
+github.com/ulims/opengo/middleware type AuthConfig struct
+github.com/ulims/opengo/middleware type BasicPrincipal struct
+github.com/ulims/opengo/middleware type CORSConfig struct
+github.com/ulims/opengo/middleware type CSRFConfig struct
+github.com/ulims/opengo/middleware type ClientIPConfig struct
+github.com/ulims/opengo/middleware type ETagConfig struct
+github.com/ulims/opengo/middleware type ErrorLoggerConfig struct
+github.com/ulims/opengo/middleware type GzipConfig struct
+github.com/ulims/opengo/middleware type LogEntry struct
+github.com/ulims/opengo/middleware type LoggerConfig struct
+github.com/ulims/opengo/middleware type PublicRoute struct
+github.com/ulims/opengo/middleware type RateLimitConfig struct
+github.com/ulims/opengo/middleware type RecoverConfig struct
+github.com/ulims/opengo/middleware type RecoveryHandler func(c *github.com/ulims/opengo.Context, recovered any) error
+github.com/ulims/opengo/middleware type RequestIDConfig struct
+github.com/ulims/opengo/middleware type SecureConfig struct
+github.com/ulims/opengo/middleware type SpanContext struct
+github.com/ulims/opengo/middleware type TraceConfig struct
+github.com/ulims/opengo/middleware type Tracer interface{Start(c *github.com/ulims/opengo.Context, sc SpanContext) (end func(c *github.com/ulims/opengo.Context, err error))}
+github.com/ulims/opengo/middleware type TracerFunc func(c *github.com/ulims/opengo.Context, sc SpanContext) func(*github.com/ulims/opengo.Context, error)
+github.com/ulims/opengo/middleware var ErrCSRFInvalid *github.com/ulims/opengo.Error
+github.com/ulims/opengo/middleware var ErrProxyAuthRequired *github.com/ulims/opengo.Error
+github.com/ulims/opengo/opengos func App() *github.com/ulims/opengo.App
+github.com/ulims/opengo/opengos func GET(path string, handler github.com/ulims/opengo.HandlerFunc, mw ...github.com/ulims/opengo.Middleware) *github.com/ulims/opengo.Route
+github.com/ulims/opengo/opengos func POST(path string, handler github.com/ulims/opengo.HandlerFunc, mw ...github.com/ulims/opengo.Middleware) *github.com/ulims/opengo.Route
+github.com/ulims/opengo/opengos func Start(addr string) error
+github.com/ulims/opengo/opengos func Use(mw ...github.com/ulims/opengo.Middleware)
+github.com/ulims/opengo/opengotest Response.field ResponseRecorder *net/http/httptest.ResponseRecorder tag=
+github.com/ulims/opengo/opengotest func (*Client).DELETE(path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).GET(path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).PATCH(path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).POST(path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).PUT(path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).Request(method string, path string) *Request
+github.com/ulims/opengo/opengotest func (*Client).WithHeader(k string, v string) *Client
+github.com/ulims/opengo/opengotest func (*Request).Bearer(token string) *Request
+github.com/ulims/opengo/opengotest func (*Request).Body(contentType string, body io.Reader) *Request
+github.com/ulims/opengo/opengotest func (*Request).Do() *Response
+github.com/ulims/opengo/opengotest func (*Request).Expect(status int) *Response
+github.com/ulims/opengo/opengotest func (*Request).File(field string, filename string, content []byte, fields map[string]string) *Request
+github.com/ulims/opengo/opengotest func (*Request).Form(values net/url.Values) *Request
+github.com/ulims/opengo/opengotest func (*Request).Header(k string, v string) *Request
+github.com/ulims/opengo/opengotest func (*Request).JSON(v any) *Request
+github.com/ulims/opengo/opengotest func (*Request).Query(k string, v string) *Request
+github.com/ulims/opengo/opengotest func (*Response).Data(v any) *Response
+github.com/ulims/opengo/opengotest func (*Response).Envelope() *github.com/ulims/opengo.APIResponse
+github.com/ulims/opengo/opengotest func (*Response).Expect(status int) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectBodyContains(s string) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectErrorCode(code string) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectField(field string, code string) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectHeader(k string, v string) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectMessage(msg string) *Response
+github.com/ulims/opengo/opengotest func (*Response).ExpectSuccess() *Response
+github.com/ulims/opengo/opengotest func (*Response).JSON(v any) *Response
+github.com/ulims/opengo/opengotest func New(t testing.TB, h net/http.Handler) *Client
+github.com/ulims/opengo/opengotest func NewContext(t testing.TB, app *github.com/ulims/opengo.App, r *net/http.Request) (*github.com/ulims/opengo.Context, *net/http/httptest.ResponseRecorder)
+github.com/ulims/opengo/opengotest type Client struct
+github.com/ulims/opengo/opengotest type Request struct
+github.com/ulims/opengo/opengotest type Response struct
+github.com/ulims/opengo/pprof const DefaultPrefix untyped string = "/debug/pprof"
+github.com/ulims/opengo/pprof func Register(r github.com/ulims/opengo.Router, prefix string, mw ...github.com/ulims/opengo.Middleware)
+github.com/ulims/opengo/websocket CloseError.field Code int tag=
+github.com/ulims/opengo/websocket CloseError.field Text string tag=
+github.com/ulims/opengo/websocket Dialer.field HandshakeTimeout time.Duration tag=
+github.com/ulims/opengo/websocket Dialer.field ReadLimit int64 tag=
+github.com/ulims/opengo/websocket Dialer.field Subprotocols []string tag=
+github.com/ulims/opengo/websocket Dialer.field TLSConfig *crypto/tls.Config tag=
+github.com/ulims/opengo/websocket HandshakeError.field Message string tag=
+github.com/ulims/opengo/websocket HandshakeError.field Status int tag=
+github.com/ulims/opengo/websocket Upgrader.field CheckOrigin func(r *net/http.Request) bool tag=
+github.com/ulims/opengo/websocket Upgrader.field ReadLimit int64 tag=
+github.com/ulims/opengo/websocket Upgrader.field Subprotocols []string tag=
+github.com/ulims/opengo/websocket const BinaryMessage untyped int = 2
+github.com/ulims/opengo/websocket const CloseAbnormalClosure untyped int = 1006
+github.com/ulims/opengo/websocket const CloseGoingAway untyped int = 1001
+github.com/ulims/opengo/websocket const CloseInternalServerErr untyped int = 1011
+github.com/ulims/opengo/websocket const CloseInvalidFramePayloadData untyped int = 1007
+github.com/ulims/opengo/websocket const CloseMandatoryExtension untyped int = 1010
+github.com/ulims/opengo/websocket const CloseMessage untyped int = 8
+github.com/ulims/opengo/websocket const CloseMessageTooBig untyped int = 1009
+github.com/ulims/opengo/websocket const CloseNoStatusReceived untyped int = 1005
+github.com/ulims/opengo/websocket const CloseNormalClosure untyped int = 1000
+github.com/ulims/opengo/websocket const ClosePolicyViolation untyped int = 1008
+github.com/ulims/opengo/websocket const CloseProtocolError untyped int = 1002
+github.com/ulims/opengo/websocket const CloseUnsupportedData untyped int = 1003
+github.com/ulims/opengo/websocket const DefaultReadLimit untyped int = 1048576
+github.com/ulims/opengo/websocket const PingMessage untyped int = 9
+github.com/ulims/opengo/websocket const PongMessage untyped int = 10
+github.com/ulims/opengo/websocket const TextMessage untyped int = 1
+github.com/ulims/opengo/websocket func (*CloseError).Error() string
+github.com/ulims/opengo/websocket func (*Conn).Close() error
+github.com/ulims/opengo/websocket func (*Conn).CloseGracefully(code int, reason string, timeout time.Duration) error
+github.com/ulims/opengo/websocket func (*Conn).LocalAddr() net.Addr
+github.com/ulims/opengo/websocket func (*Conn).NetConn() net.Conn
+github.com/ulims/opengo/websocket func (*Conn).ReadJSON(v any) error
+github.com/ulims/opengo/websocket func (*Conn).ReadMessage() (messageType int, p []byte, err error)
+github.com/ulims/opengo/websocket func (*Conn).RemoteAddr() net.Addr
+github.com/ulims/opengo/websocket func (*Conn).SetPingHandler(h func(data string) error)
+github.com/ulims/opengo/websocket func (*Conn).SetPongHandler(h func(data string) error)
+github.com/ulims/opengo/websocket func (*Conn).SetReadDeadline(t time.Time) error
+github.com/ulims/opengo/websocket func (*Conn).SetReadLimit(n int64)
+github.com/ulims/opengo/websocket func (*Conn).SetWriteDeadline(t time.Time) error
+github.com/ulims/opengo/websocket func (*Conn).Subprotocol() string
+github.com/ulims/opengo/websocket func (*Conn).WriteControl(messageType int, data []byte, deadline time.Time) error
+github.com/ulims/opengo/websocket func (*Conn).WriteJSON(v any) error
+github.com/ulims/opengo/websocket func (*Conn).WriteMessage(messageType int, data []byte) error
+github.com/ulims/opengo/websocket func (*HandshakeError).Error() string
+github.com/ulims/opengo/websocket func (Dialer).Dial(ctx context.Context, rawURL string, header net/http.Header) (*Conn, *net/http.Response, error)
+github.com/ulims/opengo/websocket func (Upgrader).Upgrade(w net/http.ResponseWriter, r *net/http.Request, responseHeader net/http.Header) (*Conn, error)
+github.com/ulims/opengo/websocket func Dial(ctx context.Context, rawURL string, header net/http.Header) (*Conn, *net/http.Response, error)
+github.com/ulims/opengo/websocket func FormatCloseMessage(code int, text string) []byte
+github.com/ulims/opengo/websocket func Handler(u Upgrader, fn func(c *github.com/ulims/opengo.Context, conn *Conn)) github.com/ulims/opengo.HandlerFunc
+github.com/ulims/opengo/websocket func IsCloseError(err error, codes ...int) bool
+github.com/ulims/opengo/websocket func IsWebSocketUpgrade(r *net/http.Request) bool
+github.com/ulims/opengo/websocket type CloseError struct
+github.com/ulims/opengo/websocket type Conn struct
+github.com/ulims/opengo/websocket type Dialer struct
+github.com/ulims/opengo/websocket type HandshakeError struct
+github.com/ulims/opengo/websocket type Upgrader struct
+github.com/ulims/opengo/websocket var ErrCloseSent error
+github.com/ulims/opengo/websocket var ErrReadLimit error

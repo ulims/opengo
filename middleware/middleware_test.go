@@ -119,20 +119,20 @@ func TestTimeoutAndTiming(t *testing.T) {
 func TestCORS(t *testing.T) {
 	app := opengo.New()
 	app.Use(middleware.CORS(middleware.CORSConfig{
-		AllowOrigins:     []string{"https://app.tryopen.app", "https://*.tryopen.dev"},
+		AllowOrigins:     []string{"https://app.example.com", "https://*.example.test"},
 		AllowCredentials: true,
 	}))
 	app.GET("/x", func(c *opengo.Context) error { return c.NoContent(204) })
 
 	pre := httptest.NewRequest("OPTIONS", "/x", nil)
-	pre.Header.Set("Origin", "https://admin.tryopen.dev")
+	pre.Header.Set("Origin", "https://admin.example.test")
 	pre.Header.Set("Access-Control-Request-Method", "GET")
 	w := serve(app, pre)
-	if w.Code != 204 || w.Header().Get("Access-Control-Allow-Origin") != "https://admin.tryopen.dev" {
+	if w.Code != 204 || w.Header().Get("Access-Control-Allow-Origin") != "https://admin.example.test" {
 		t.Fatalf("preflight %d %v", w.Code, w.Header())
 	}
 
-	for _, origin := range []string{"https://evil.com", "https://tryopen.dev", "https://eviltryopen.dev"} {
+	for _, origin := range []string{"https://unrelated.test", "https://example.test", "https://notexample.test"} {
 		r := httptest.NewRequest("GET", "/x", nil)
 		r.Header.Set("Origin", origin)
 		if got := serve(app, r).Header().Get("Access-Control-Allow-Origin"); got != "" {

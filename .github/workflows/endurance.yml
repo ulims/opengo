@@ -1,0 +1,28 @@
+name: OpenGo endurance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11 3 * * 0'
+permissions:
+  contents: read
+env:
+  GOWORK: "off"
+  GOTOOLCHAIN: local
+jobs:
+  endurance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: benchmarks/go.sum
+      - name: Compare native HTTP servers
+        run: go -C benchmarks test -run '^TestNativeHTTPParity$' -bench '^BenchmarkNativeHTTP$' -benchmem -count 5
+      - name: Exercise graceful restarts
+        run: OPENGO_SOAK_DURATION=30m OPENGO_SOAK_RESTART_INTERVAL=3m go test -timeout 35m -v -count=1 -run '^TestProcessSoak$' .
+      - name: Check retained heap
+        run: OPENGO_MEMORY_DURATION=30m go test -timeout 35m -v -count=1 -run '^TestRetainedMemory$' .

@@ -87,6 +87,26 @@ reports unexpected responses, sampled p99 latency, restarts, and sampled
 heap and goroutine peaks. Use a staging run to measure deployment-specific
 latency and memory limits under representative traffic.
 
+For an opengo and Gin comparison, run the opt-in process pilot in the
+benchmark module. Each framework receives the same paced route, JSON,
+404, SSE, and dependency workload. The pilot starts replacement processes
+before draining the old ones and exercises dependency HTTP errors,
+timeouts, and disconnected sockets on a loopback-only upstream.
+
+```sh
+GOWORK=off OPENGO_PILOT_DURATION=24h GOMAXPROCS=4 \
+  go -C benchmarks test -run '^TestStagingPilot$' -count=1 -v -timeout 25h .
+```
+
+The default restart interval is 45 minutes. The pilot injects a fault for
+one minute every 15 minutes. Each framework records its own restart
+outcomes and the first successful readiness response after each fault
+window. A failure in one framework leaves the other running. Progress
+logs include per-workload counts, p99 latency bounds, and process resource
+samples. A separate
+application staging check is needed for deployment networking and real
+dependencies.
+
 ## Changes
 
 - Add a line under **Unreleased** in `CHANGELOG.md`.

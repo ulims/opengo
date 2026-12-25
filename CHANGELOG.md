@@ -7,6 +7,21 @@ contain breaking changes; each one is listed under **Changed** with what to do.
 
 ## [Unreleased]
 
+## [1.0.0]
+
+### Changed
+
+- Establish a checked public API baseline for the core packages.
+- During plain HTTP/1 shutdown, close pending connections that have yet
+  to send their first request. Active requests continue to drain.
+- Keep the v0.2.0 minimum core requirement for the optional integrations.
+  Install core v1.0.0 explicitly alongside an integration to select it.
+
+### Added
+
+- Route isolation fuzzing, static filesystem regression tests, retained
+  heap checks and native HTTP comparisons across five frameworks.
+
 ## [0.2.0]
 
 ### Added

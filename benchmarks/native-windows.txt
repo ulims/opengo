@@ -1,0 +1,31 @@
+goos: windows
+goarch: amd64
+pkg: github.com/ulims/opengo/benchmarks
+cpu: 13th Gen Intel(R) Core(TM) i9-13980HX
+BenchmarkNativeHTTP/OpenGo-32         	    5107	    215022 ns/op	    7703 B/op	      79 allocs/op
+BenchmarkNativeHTTP/OpenGo-32         	    5650	    221359 ns/op	    7707 B/op	      79 allocs/op
+BenchmarkNativeHTTP/OpenGo-32         	    5706	    243643 ns/op	    7706 B/op	      79 allocs/op
+BenchmarkNativeHTTP/OpenGo-32         	    3830	    321578 ns/op	    7679 B/op	      79 allocs/op
+BenchmarkNativeHTTP/OpenGo-32         	    3440	    416308 ns/op	    7667 B/op	      79 allocs/op
+BenchmarkNativeHTTP/Gin-32            	    2918	    474717 ns/op	    7738 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Gin-32            	    6912	    310181 ns/op	    7719 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Gin-32            	    2558	    417754 ns/op	    7701 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Gin-32            	    3925	    328802 ns/op	    7746 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Gin-32            	    4867	    434886 ns/op	    7746 B/op	      82 allocs/op
+BenchmarkNativeHTTP/Echo-32           	    4816	    280359 ns/op	    7670 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Echo-32           	    5383	    231532 ns/op	    7671 B/op	      81 allocs/op
+BenchmarkNativeHTTP/Echo-32           	    4378	    317485 ns/op	    7670 B/op	      80 allocs/op
+BenchmarkNativeHTTP/Echo-32           	    4609	    408483 ns/op	    7667 B/op	      80 allocs/op
+BenchmarkNativeHTTP/Echo-32           	    4862	    463873 ns/op	    7660 B/op	      80 allocs/op
+BenchmarkNativeHTTP/Fiber-32          	    3906	    294175 ns/op	    5273 B/op	      59 allocs/op
+BenchmarkNativeHTTP/Fiber-32          	    4028	    360479 ns/op	    5262 B/op	      59 allocs/op
+BenchmarkNativeHTTP/Fiber-32          	    3204	    353623 ns/op	    5256 B/op	      59 allocs/op
+BenchmarkNativeHTTP/Fiber-32          	    3888	    271822 ns/op	    5264 B/op	      59 allocs/op
+BenchmarkNativeHTTP/Fiber-32          	    5737	    326355 ns/op	    5266 B/op	      59 allocs/op
+BenchmarkNativeHTTP/Chi-32            	    2134	    529485 ns/op	    7576 B/op	      78 allocs/op
+BenchmarkNativeHTTP/Chi-32            	    3406	    315248 ns/op	    7555 B/op	      78 allocs/op
+BenchmarkNativeHTTP/Chi-32            	    3631	    298477 ns/op	    7562 B/op	      78 allocs/op
+BenchmarkNativeHTTP/Chi-32            	    7424	    290632 ns/op	    7574 B/op	      79 allocs/op
+BenchmarkNativeHTTP/Chi-32            	    5002	    260528 ns/op	    7576 B/op	      79 allocs/op
+PASS
+ok  	github.com/ulims/opengo/benchmarks	36.737s

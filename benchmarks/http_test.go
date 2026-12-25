@@ -23,8 +23,12 @@ type httpPayload struct {
 }
 
 func httpRouters() (*gin.Engine, *opengo.App) {
+	return httpRoutersWithConfig(opengo.Config{})
+}
+
+func httpRoutersWithConfig(cfg opengo.Config) (*gin.Engine, *opengo.App) {
 	g := gin.New()
-	o := opengo.New()
+	o := opengo.New(cfg)
 	for range 4 {
 		g.Use(func(c *gin.Context) { c.Next() })
 		o.Use(func(next opengo.HandlerFunc) opengo.HandlerFunc {

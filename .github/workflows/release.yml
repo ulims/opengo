@@ -1,6 +1,8 @@
 name: Release opengo
 
 on:
+  push:
+    branches: ['rc/v1.0.0']
   workflow_dispatch:
     inputs:
       version:
@@ -17,20 +19,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: opengo-release
+  group: opengo-release-${{ github.event_name }}
   cancel-in-progress: false
 
 env:
   GOWORK: "off"
   GOTOOLCHAIN: local
-  VERSION: ${{ inputs.version }}
+  VERSION: ${{ inputs.version || 'v1.0.0' }}
   PREVIOUS_VERSION: ${{ inputs.previous_version || vars.OPENGO_COMPAT_BASELINE }}
 
 jobs:
   preflight:
     name: Check release candidate / Go ${{ matrix.go }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -51,15 +53,26 @@ jobs:
       - name: Verify release commit and test candidate archives
         shell: bash
         env:
+          REVIEWED_SHA: ${{ vars.OPENGO_V1_REVIEWED_SHA }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if [[ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]]; then
             echo 'Dispatch this workflow from the default branch.' >&2
             exit 1
           fi
           if [[ ! "$VERSION" =~ ^v[01]\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
             echo 'Enter a stable Go release version for this module path.' >&2
             exit 1
+          fi
+          if [[ "$VERSION" == v1.* ]]; then
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$REVIEWED_SHA" != "$GITHUB_SHA" ]]; then
+              echo "Record independent review of this commit in OPENGO_V1_REVIEWED_SHA." >&2
+              exit 1
+            fi
+            if [[ "$VERSION" != v1.0.0 && "$PREVIOUS_VERSION" != v1.* ]]; then
+              echo "Provide the previous stable v1 version for compatibility checks." >&2
+              exit 1
+            fi
           fi
           changelog_header="## [${VERSION#v}]"
           if ! awk -v header="$changelog_header" 'index($0,header) == 1 {found=1} END {exit !found}' CHANGELOG.md; then
@@ -78,7 +91,19 @@ jobs:
             go -C scripts/ci run . -baseline "$PREVIOUS_VERSION"
           fi
 
+      - name: Verify clean installs of the published predecessor
+        if: github.event_name == 'push'
+        run: go -C scripts/ci run . -published -version "$PREVIOUS_VERSION"
+      - name: Exercise v1 candidate
+        if: startsWith(env.VERSION, 'v1.')
+        run: |
+          bash scripts/security.sh vuln
+          FUZZTIME=5s bash scripts/security.sh fuzz
+          OPENGO_SOAK_DURATION=2m go test -count=1 -timeout 4m -run '^TestProcessSoak$' .
+          OPENGO_MEMORY_DURATION=1m go test -count=1 -timeout 2m -run '^TestRetainedMemory$' .
+
   publish-tags:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
     name: Publish core and integration tags
     needs: preflight
     runs-on: ubuntu-latest

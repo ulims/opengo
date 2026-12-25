@@ -30,6 +30,7 @@ fuzz() {
 case "${1:-}" in
   fuzz)
     fuzz . . FuzzAppendJSONString
+    fuzz . . FuzzRouteIsolation
     fuzz . . FuzzEscapedRouteParam
     fuzz . . FuzzMapFormScalar
     fuzz . ./middleware FuzzForwardingPeer
