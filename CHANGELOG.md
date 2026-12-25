@@ -7,6 +7,13 @@ contain breaking changes; each one is listed under **Changed** with what to do.
 
 ## [Unreleased]
 
+### Added
+
+- Optional i18n integration for v1.1.0 with profile and header negotiation,
+  regional fallback, plural templates, localized API and validation messages,
+  HTTP and RPC locale propagation, and an extraction and coverage CLI.
+  See the [integration guide](integrations/i18n). The core has no new dependencies.
+
 ## [1.0.0]
 
 ### Changed

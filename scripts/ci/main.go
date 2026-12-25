@@ -18,13 +18,21 @@ import (
 
 	"golang.org/x/mod/modfile"
 	"golang.org/x/mod/module"
+	"golang.org/x/mod/semver"
 	"golang.org/x/mod/zip"
 )
 
 const core = "github.com/ulims/opengo"
 const consumer = "example.com/opengo-installcheck"
 
+// The i18n module first ships with the v1.1 line. Older releases have no
+// i18n tag to download, diff against or roll back to.
+func hasI18n(version string) bool {
+	return version == candidateVersion || semver.Compare(version, "v1.1.0-0") >= 0
+}
+
 var integrationContracts = map[string]string{
+	"i18n":       "var _ opengo.Renderer = addon.Renderer(nil)",
 	"bson":       "var _ opengo.MediaCodec = addon.Codec{}",
 	"gojson":     "var _ opengo.JSONCodec = addon.Codec{}",
 	"http3":      "var _ func(context.Context, *opengo.App, string, *tls.Config) error = addon.ListenAndServe",
@@ -46,7 +54,7 @@ type installTarget struct {
 
 func main() {
 	root := flag.String("root", "../..", "opengo checkout")
-	version := flag.String("version", "v0.2.0", "version of the core and integration tags")
+	version := flag.String("version", "v1.1.0", "version of the core and integration tags")
 	published := flag.Bool("published", false, "install published tags through the configured Go proxy")
 	baseline := flag.String("baseline", "", "published version to check for API compatibility and rollback")
 	baselineDir := flag.String("baseline-dir", "", "package a local baseline checkout for a fixture run")
@@ -140,6 +148,10 @@ func useFixtureProxy(dir string, env []string, proxyDir string) ([]string, error
 }
 
 func readTargets(root, version string) ([]installTarget, error) {
+	expected := len(integrationContracts) + 1
+	if !hasI18n(version) {
+		expected--
+	}
 	targets := []installTarget{{
 		Version: module.Version{Path: core, Version: version}, dir: root,
 		test: coreTest, coreFloor: version,
@@ -154,6 +166,9 @@ func readTargets(root, version string) ([]installTarget, error) {
 			continue
 		}
 		dir := filepath.Join(integrations, entry.Name())
+		if entry.Name() == "i18n" && !hasI18n(version) {
+			continue
+		}
 		name := filepath.Join(dir, "go.mod")
 		data, err := os.ReadFile(name)
 		if errors.Is(err, os.ErrNotExist) {
@@ -193,7 +208,7 @@ func readTargets(root, version string) ([]installTarget, error) {
 				core, path, imports, contract),
 		})
 	}
-	if len(targets) != len(integrationContracts)+1 {
+	if len(targets) != expected {
 		return nil, errors.New("integration modules and clean-install contracts differ")
 	}
 	return targets, nil
@@ -239,10 +254,17 @@ func publishModule(proxy string, target installTarget) error {
 }
 
 func checkConsumer(dir string, env []string, target installTarget) error {
+	return installConsumer(dir, env, target, false)
+}
+
+func installConsumer(dir string, env []string, target installTarget, pinCore bool) error {
 	if err := os.Mkdir(dir, 0o755); err != nil {
 		return err
 	}
 	manifest := fmt.Sprintf("module %s\n\ngo 1.26.0\n\nrequire %s %s\n", consumer, target.Path, target.Version.Version)
+	if pinCore {
+		manifest += fmt.Sprintf("require %s %s\n", core, target.coreFloor)
+	}
 	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(manifest), 0o644); err != nil {
 		return err
 	}

@@ -32,3 +32,26 @@ func TestCheckGraph(t *testing.T) {
 		})
 	}
 }
+
+func TestI18nReleaseHistory(t *testing.T) {
+	for _, tc := range []struct {
+		version string
+		want    bool
+	}{
+		{"v0.2.0", false}, {"v1.0.0", false}, {"v1.0.9", false}, {"v1.1.0", true}, {"v1.1.1", true}, {candidateVersion, true},
+	} {
+		targets, err := readTargets("../..", tc.version)
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, target := range targets {
+			if target.Path == core+"/integrations/i18n" {
+				found = true
+			}
+		}
+		if found != tc.want {
+			t.Errorf("%s includes i18n=%t", tc.version, found)
+		}
+	}
+}

@@ -76,9 +76,15 @@ func checkCompatibility(root, baseline, baselineDir, upgradeTo string) error {
 	} else {
 		fmt.Printf("Verifying published baseline %s with %s\n", baseline, runtime.Version())
 	}
-	baselineTargets := slices.Clone(targets)
-	for i := range baselineTargets {
-		baselineTargets[i].Version.Version, baselineTargets[i].coreFloor = baseline, baseline
+	var baselineTargets []installTarget
+	previous := map[string]installTarget{}
+	for _, target := range targets {
+		if target.Path == core+"/integrations/i18n" && !hasI18n(baseline) {
+			continue
+		}
+		target.Version.Version, target.coreFloor = baseline, baseline
+		baselineTargets = append(baselineTargets, target)
+		previous[target.Path] = target
 	}
 	if err := downloadRelease(scratch, env, baselineTargets); err != nil {
 		return fmt.Errorf("resolve baseline %s: %w", baseline, err)
@@ -109,7 +115,15 @@ func checkCompatibility(root, baseline, baselineDir, upgradeTo string) error {
 	for i, target := range targets {
 		target.coreFloor = targetVersion
 		dir := filepath.Join(scratch, fmt.Sprintf("consumer-%d", i))
-		if err := checkCompatibilityConsumer(dir, env, candidateEnv, baselineTargets[i], target, compatibilityTest); err != nil {
+		old, exists := previous[target.Path]
+		if !exists {
+			// New package: exercise its consumer with the candidate core too.
+			if err := installConsumer(dir, candidateEnv, target, true); err != nil {
+				failures = append(failures, fmt.Errorf("%s: %w", target.Path, err))
+			}
+			continue
+		}
+		if err := checkCompatibilityConsumer(dir, env, candidateEnv, old, target, compatibilityTest); err != nil {
 			failures = append(failures, fmt.Errorf("%s: %w", target.Path, err))
 		}
 	}

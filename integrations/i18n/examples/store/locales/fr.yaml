@@ -1,0 +1,8 @@
+order.created: Commande créée
+hello: Bonjour, {{.Name}} !
+items:
+  one: Un article
+  other: '{{.Count}} articles'
+error.VALIDATION_FAILED: Vérifiez votre commande
+validation.required: Le champ {{.Field}} est obligatoire
+error.ROUTE_NOT_FOUND: Route introuvable

@@ -37,8 +37,10 @@ for mod in . integrations/* benchmarks scripts/ci; do
   fi
 done
 
+go -C integrations/i18n run ./cmd/opengo-i18n -check -dir examples/store/locales examples/store
+
 # The clean consumers use a fresh module cache and the candidate module proxy.
-go -C scripts/ci run . -version "${OPENGO_RELEASE_VERSION:-v0.2.0}"
+go -C scripts/ci run . -version "${OPENGO_RELEASE_VERSION:-v1.1.0}"
 
 if [[ "${1:-}" != "--quick" ]]; then
   go test -run '^$' -fuzz '^FuzzAppendJSONString$' -fuzztime 5s -parallel 2 .

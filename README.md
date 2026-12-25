@@ -205,6 +205,10 @@ envelope), `String`, `Blob`, `Stream` and `Redirect`.
 ## Codecs and rendering
 
 The core handles JSON, XML and plain text using the standard library.
+For translated API responses, validation errors, locale negotiation and
+message extraction, see the [optional i18n module](integrations/i18n)
+and its [embedded catalog example](integrations/i18n/examples/store).
+
 Opt into [YAML](integrations/yaml), [TOML](integrations/toml),
 [Protocol Buffers](integrations/protobuf), [BSON](integrations/bson), or
 [MessagePack](integrations/msgpack) by importing its Go module.

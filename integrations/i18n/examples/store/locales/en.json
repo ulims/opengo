@@ -1,0 +1,8 @@
+{
+  "order.created": "Order created",
+  "hello": "Hello, {{.Name}}!",
+  "items": {"one":"One item","other":"{{.Count}} items"},
+  "error.VALIDATION_FAILED": "Check your order",
+  "validation.required": "The {{.Field}} field is required",
+  "error.ROUTE_NOT_FOUND": "Route not found"
+}
