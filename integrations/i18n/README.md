@@ -23,7 +23,7 @@ The response has status 201, a French message and a summary of `2 articles`.
 Send `{}` to see localized validation errors. The example embeds
 [English JSON](examples/store/locales/en.json) and [French YAML](examples/store/locales/fr.yaml).
 
-After the integration tag is published, install the library and CLI with
+Install the library and CLI with
 
 ```sh
 go get github.com/ulims/opengo/integrations/i18n@v1.1.0
@@ -42,8 +42,8 @@ catalog, err := i18n.New(i18n.Config{
         locale, _ := c.Context().Value(profileLanguageKey{}).(string)
         return locale
     },
-    OnMissing: func(locale, key string) {
-        log.Printf("missing translation locale=%q key=%q", locale, key)
+    OnMissing: func(locale, _ string) {
+        log.Printf("missing translation locale=%q", locale)
     },
 })
 if err != nil {

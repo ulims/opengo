@@ -7,12 +7,17 @@ contain breaking changes; each one is listed under **Changed** with what to do.
 
 ## [Unreleased]
 
+## [1.1.0]
+
 ### Added
 
 - Optional i18n integration for v1.1.0 with profile and header negotiation,
   regional fallback, plural templates, localized API and validation messages,
   HTTP and RPC locale propagation, and an extraction and coverage CLI.
-  See the [integration guide](integrations/i18n). The core has no new dependencies.
+  See the [integration guide](https://github.com/ulims/opengo/tree/v1.1.0/integrations/i18n).
+  The core has no new dependencies.
+- Install the integration with `go get github.com/ulims/opengo/integrations/i18n@v1.1.0`.
+  Applications can keep using core v1.0.0 or upgrade to v1.1.0.
 
 ## [1.0.0]
 
@@ -157,6 +162,8 @@ First public release.
   server and client), `pprof`, and `opengotest` (test client).
 - **Server:** graceful shutdown, TLS, h2c, unix sockets, health endpoints.
 
-[Unreleased]: https://github.com/ulims/opengo/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ulims/opengo/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ulims/opengo/releases/tag/v1.1.0
+[1.0.0]: https://github.com/ulims/opengo/releases/tag/v1.0.0
 [0.2.0]: https://github.com/ulims/opengo/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ulims/opengo/releases/tag/v0.1.0
